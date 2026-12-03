@@ -167,58 +167,40 @@ const core = new THREE.Mesh(
 );
 portal.add(core);
 
-// 3D title
-const fontLoader = new FontLoader();
 
-fontLoader.load(
-  "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/fonts/helvetiker_bold.typeface.json",
-  (font) => {
-    const titleGeometry = new TextGeometry("TECHNORA", {
-      font,
-      size: 0.48,
-      depth: 0.12,
-      curveSegments: 12,
-      bevelEnabled: true,
-      bevelThickness: 0.025,
-      bevelSize: 0.015,
-      bevelSegments: 4
+// Transparent TECHNORA Chrome Logo
+const logoTextureLoader = new THREE.TextureLoader();
+
+logoTextureLoader.load(
+  "./assets/technora-chrome-logo.png",
+  (texture) => {
+    texture.colorSpace = THREE.SRGBColorSpace;
+
+    const logoMaterial = new THREE.MeshBasicMaterial({
+      map: texture,
+      transparent: true,
+      alphaTest: 0.02,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+      toneMapped: false
     });
 
-    titleGeometry.computeBoundingBox();
-    const width =
-      titleGeometry.boundingBox.max.x -
-      titleGeometry.boundingBox.min.x;
+    const logoGeometry = new THREE.PlaneGeometry(5.8, 3.2);
 
-    titleGeometry.translate(-width / 2, 0, 0);
+    const logoMesh = new THREE.Mesh(
+      logoGeometry,
+      logoMaterial
+    );
 
-    const titleMesh = new THREE.Mesh(titleGeometry, chromeMaterial);
-    titleMesh.position.set(0, 0.35, 0.8);
-    portal.add(titleMesh);
+    logoMesh.position.set(0, 0, 0.8);
+    logoMesh.userData.isLogo = true;
 
-    const numberGeometry = new TextGeometry("4.0", {
-      font,
-      size: 0.3,
-      depth: 0.08,
-      bevelEnabled: true,
-      bevelThickness: 0.015,
-      bevelSize: 0.01,
-      bevelSegments: 3
-    });
-
-    numberGeometry.computeBoundingBox();
-    const numberWidth =
-      numberGeometry.boundingBox.max.x -
-      numberGeometry.boundingBox.min.x;
-
-    numberGeometry.translate(-numberWidth / 2, 0, 0);
-
-    const numberMesh = new THREE.Mesh(numberGeometry, chromeMaterial);
-    numberMesh.position.set(0, -0.25, 0.8);
-    portal.add(numberMesh);
+    portal.add(logoMesh);
   },
   undefined,
-  (error) => console.error("3D font could not load:", error)
+  (error) => console.error("Chrome logo could not load:", error)
 );
+    
 
 // Text labels for universe objects
 function createLabel(text) {
