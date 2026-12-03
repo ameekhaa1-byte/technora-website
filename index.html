@@ -4,120 +4,192 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#050505">
-  <title>TECHNORA 4.0 | National Tech Fest</title>
+  <meta name="theme-color" content="#050608">
+  <meta name="description" content="TECHNORA 4.0 - A futuristic technology experience">
+  <title>TECHNORA 4.0 | Beyond The Future</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-  <div class="intro-loader" id="loader">
-    <div class="loader-text">TECHNORA 4.0</div>
-    <div class="loader-line"></div>
-    <p>ENTER THE FUTURE</p>
-  </div>
+  <div class="noise"></div>
+  <div class="cursor-glow"></div>
 
-  <main class="universe">
+  <header class="navbar">
+    <a href="#home" class="brand">T<span>/</span>4</a>
 
-    <header class="topbar">
-      <a href="#" class="brand">T<span>.</span>4.0</a>
-      <span class="edition">NATIONAL TECH FEST</span>
-      <button class="sound-button" id="soundBtn">SOUND OFF</button>
-    </header>
+    <nav class="nav-links">
+      <a href="#about">ABOUT</a>
+      <a href="#events">EVENTS</a>
+      <a href="#experience">EXPERIENCE</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
 
-    <section class="poster-experience" id="home">
+    <a href="#register" class="nav-register">JOIN THE FUTURE ↗</a>
 
-      <div class="ambient ambient-one"></div>
-      <div class="ambient ambient-two"></div>
+    <button class="menu-toggle" aria-label="Open menu">☰</button>
+  </header>
 
-      <div class="poster-frame" id="posterFrame">
+  <main>
 
-        <img
-          src="assets/poster.png.png"
-          alt="TECHNORA 4.0 Original Event Poster"
-          class="main-poster"
-        >
+    <!-- HERO -->
+    <section class="hero" id="home">
 
-        <div class="poster-shine"></div>
+      <div class="hero-grid"></div>
+      <div class="orb orb-one"></div>
+      <div class="orb orb-two"></div>
 
-        <!-- Interactive poster elements -->
+      <div class="hero-topline">
+        <span>THE FUTURE IS NOT WAITING</span>
+        <span class="live-status">● SYSTEM ONLINE</span>
+      </div>
 
-        <button class="hotspot title-hotspot"
-          data-section="about"
-          aria-label="Explore TECHNORA">
-          <span class="hotspot-label">EXPLORE TECHNORA ↗</span>
-        </button>
+      <div class="hero-content">
 
-        <button class="hotspot date-hotspot"
-          data-section="events"
-          aria-label="Discover events">
-          <span class="hotspot-label">DISCOVER EVENTS ↗</span>
-        </button>
+        <div class="edition">
+          <span class="edition-line"></span>
+          AN EVOLUTION OF TECHNOLOGY
+          <span class="edition-line"></span>
+        </div>
 
-        <button class="hotspot face-hotspot"
-          data-section="experience"
-          aria-label="Explore the experience">
-          <span class="hotspot-label">ENTER THE EXPERIENCE ↗</span>
-        </button>
+        <h1 class="chrome-title">
+          TECHNORA
+          <span class="chrome-number">4.0</span>
+        </h1>
 
-        <button class="hotspot year-hotspot"
-          data-section="register"
-          aria-label="Registration information">
-          <span class="hotspot-label">JOIN THE FUTURE ↗</span>
-        </button>
+        <div class="hero-bottom">
+          <p class="hero-description">
+            Beyond imagination. Beyond boundaries.
+            Enter a new dimension of innovation.
+          </p>
+
+          <a href="#about" class="explore-button">
+            EXPLORE THE UNKNOWN
+            <span>↗</span>
+          </a>
+        </div>
 
       </div>
 
-      <div class="side-note">
-        <span>SCROLL TO EXPLORE</span>
-        <div class="scroll-line"></div>
+      <div class="hero-footer">
+        <span>INNOVATE / CREATE / TRANSFORM</span>
+        <span>SCROLL TO EXPLORE ↓</span>
+        <span>EST. 4.0</span>
       </div>
 
-      <div class="bottom-note">
-        <span>TECHNOLOGY</span>
-        <span>CREATIVITY</span>
-        <span>INNOVATION</span>
-      </div>
+      <div class="side-label">FUTURE LOADING — 004</div>
 
     </section>
 
-    <!-- Interactive sections -->
+    <!-- ABOUT -->
+    <section class="section about-section" id="about">
 
-    <section class="portal" id="portal">
+      <div class="section-label">01 / THE BEGINNING</div>
 
-      <button class="close-portal" id="closePortal">
-        ← BACK TO POSTER
-      </button>
+      <div class="about-layout">
 
-      <div class="portal-content">
+        <div>
+          <p class="eyebrow">WELCOME TO A NEW DIMENSION</p>
+          <h2>THINK<br>BEYOND<br><span>LIMITS.</span></h2>
+        </div>
 
-        <span class="portal-tag" id="portalTag">
-          TECHNORA 4.0
-        </span>
+        <div class="about-copy">
+          <div class="orbit-symbol">✳</div>
+          <p>
+            A space where technology meets imagination.
+            Discover ideas, creativity and innovation
+            through an experience designed to challenge
+            what you think is possible.
+          </p>
+          <a href="#events" class="text-link">DISCOVER MORE ↗</a>
+        </div>
 
-        <h1 id="portalTitle">ENTER THE FUTURE</h1>
+      </div>
+    </section>
 
-        <div class="chrome-divider"></div>
+    <!-- EVENTS -->
+    <section class="section events-section" id="events">
 
-        <p id="portalDescription">
-          A world of technology, creativity and innovation.
+      <div class="section-label">02 / WHAT'S HAPPENING</div>
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">EXPLORE THE POSSIBILITIES</p>
+          <h2>ENTER THE<br><span>ARENA.</span></h2>
+        </div>
+        <p class="heading-note">
+          Ideas become experiences.<br>
+          Creativity becomes reality.
         </p>
-
-        <div class="portal-details" id="portalDetails"></div>
-
       </div>
 
-      <div class="portal-glow"></div>
+      <div class="event-grid">
+
+        <article class="event-card">
+          <span class="card-number">01</span>
+          <div class="card-symbol">⌘</div>
+          <h3>TECHNICAL<br>EVENTS</h3>
+          <p>Challenge your skills. Discover new possibilities.</p>
+          <span class="card-arrow">↗</span>
+        </article>
+
+        <article class="event-card featured-card">
+          <span class="card-number">02</span>
+          <div class="card-symbol">✳</div>
+          <h3>CREATIVE<br>ARENA</h3>
+          <p>Imagine without limits. Create something extraordinary.</p>
+          <span class="card-arrow">↗</span>
+        </article>
+
+        <article class="event-card">
+          <span class="card-number">03</span>
+          <div class="card-symbol">◈</div>
+          <h3>INNOVATION<br>ZONE</h3>
+          <p>Explore the ideas shaping tomorrow.</p>
+          <span class="card-arrow">↗</span>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="experience-section" id="experience">
+
+      <div class="experience-content">
+        <p class="eyebrow">03 / THE EXPERIENCE</p>
+        <div class="glowing-ring">
+          <span>4.0</span>
+        </div>
+        <h2>NOT JUST AN EVENT.<br><span>AN EXPERIENCE.</span></h2>
+        <p>Step into the extraordinary.</p>
+      </div>
 
     </section>
 
-    <footer>
-      <span>TECHNORA 4.0</span>
-      <span>ONE EVENT. INFINITE POSSIBILITIES.</span>
-      <span>© 2027</span>
-    </footer>
+    <!-- REGISTER -->
+    <section class="section register-section" id="register">
+
+      <div class="section-label">04 / YOUR NEXT MOVE</div>
+
+      <p class="eyebrow">THE FUTURE HAS A PLACE FOR YOU</p>
+      <h2>BE PART OF<br><span>THE REVOLUTION.</span></h2>
+
+      <a href="#contact" class="main-cta">
+        JOIN TECHNORA 4.0 <span>↗</span>
+      </a>
+
+    </section>
 
   </main>
+
+  <footer id="contact">
+    <a href="#home" class="footer-logo">TECHNORA <span>4.0</span></a>
+    <p>DESIGNED FOR THE FUTURE.</p>
+    <a href="#home" class="back-top">BACK TO TOP ↑</a>
+  </footer>
 
   <script src="script.js"></script>
 
