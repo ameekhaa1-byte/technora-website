@@ -2,31 +2,53 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 /* =========================================
-   TECHNORA 4.0 — 3D EXPERIENCE ENGINE
+   TECHNORA 4.0 — RESPONSIVE 3D ENGINE
    ========================================= */
 
-/* ELEMENTS */
+const $ = (id) => document.getElementById(id);
 
-const canvas = document.getElementById("universe");
-const intro = document.getElementById("intro");
-const posterFrame = document.getElementById("posterFrame");
-const enterButton = document.getElementById("enterButton");
-const backButton = document.getElementById("backButton");
-const homeButton = document.getElementById("homeButton");
+const canvas = $("universe");
+const intro = $("intro");
+const posterFrame = $("posterFrame");
+const enterButton = $("enterButton");
+const backButton = $("backButton");
+const homeButton = $("homeButton");
 
-const insidePanel = document.getElementById("insidePanel");
-const objectHint = document.getElementById("objectHint");
-const navigation = document.getElementById("universeNavigation");
-const loadingScreen = document.getElementById("loadingScreen");
+const insidePanel = $("insidePanel");
+const objectHint = $("objectHint");
+const navigation = $("universeNavigation");
+const loadingScreen = $("loadingScreen");
 
-const panelTitle = document.getElementById("panelTitle");
-const panelEyebrow = document.getElementById("panelEyebrow");
-const panelDescription = document.getElementById("panelDescription");
-const panelDetails = document.getElementById("panelDetails");
+const panelTitle = $("panelTitle");
+const panelEyebrow = $("panelEyebrow");
+const panelDescription = $("panelDescription");
+const panelDetails = $("panelDetails");
 
 if (!canvas || !intro || !enterButton) {
   throw new Error("TECHNORA: Required HTML elements are missing.");
 }
+
+/* =========================================
+   RESPONSIVE SCREEN INFORMATION
+   ========================================= */
+
+const screen = {
+  width: window.innerWidth,
+  height: window.innerHeight,
+  aspect: window.innerWidth / window.innerHeight,
+  mobile: window.innerWidth <= 650
+};
+
+function updateScreenInfo() {
+  screen.width = window.innerWidth;
+  screen.height = window.innerHeight;
+  screen.aspect = screen.width / screen.height;
+  screen.mobile = screen.width <= 650;
+}
+
+const isMobile = () => screen.mobile;
+
+const isPortrait = () => screen.height > screen.width;
 
 /* =========================================
    SCENE AND CAMERA
@@ -37,22 +59,34 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x030407);
 scene.fog = new THREE.FogExp2(0x030407, 0.009);
 
-const isMobile = () => window.innerWidth <= 650;
-
 const camera = new THREE.PerspectiveCamera(
   55,
-  window.innerWidth / window.innerHeight,
+  screen.aspect,
   0.1,
   250
 );
 
-const cameraTarget = new THREE.Vector3(0, 0, 0);
+const cameraTarget = new THREE.Vector3();
 
 function getHomeCameraPosition() {
+  const aspect = screen.aspect;
+
+  let distance;
+
+  if (aspect < 0.65) {
+    distance = 34;
+  } else if (aspect < 0.9) {
+    distance = 29;
+  } else if (aspect < 1.35) {
+    distance = 23;
+  } else {
+    distance = 18;
+  }
+
   return new THREE.Vector3(
     0,
-    isMobile() ? 0.5 : 1,
-    isMobile() ? 25 : 18
+    aspect < 0.8 ? 0 : 0.5,
+    distance
   );
 }
 
@@ -75,18 +109,21 @@ try {
 } catch (error) {
   console.error("TECHNORA WebGL error:", error);
 
-  loadingScreen.innerHTML = `
-    <p>3D EXPERIENCE COULD NOT START.</p>
-    <p>PLEASE TRY A WEBGL-ENABLED BROWSER.</p>
-  `;
+  if (loadingScreen) {
+    loadingScreen.textContent =
+      "3D EXPERIENCE COULD NOT START. PLEASE TRY A WEBGL-ENABLED BROWSER.";
+  }
 
   throw error;
 }
 
-renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setSize(screen.width, screen.height);
 
 renderer.setPixelRatio(
-  Math.min(window.devicePixelRatio || 1, isMobile() ? 1.5 : 2)
+  Math.min(
+    window.devicePixelRatio || 1,
+    isMobile() ? 1.5 : 2
+  )
 );
 
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -97,54 +134,32 @@ renderer.toneMappingExposure = 1.25;
    LIGHTING
    ========================================= */
 
-scene.add(
-  new THREE.AmbientLight(0xffffff, 0.8)
-);
+scene.add(new THREE.AmbientLight(0xffffff, 0.8));
 
-const mainLight = new THREE.DirectionalLight(
-  0xffffff,
-  3
-);
-
+const mainLight = new THREE.DirectionalLight(0xffffff, 3);
 mainLight.position.set(5, 8, 10);
 scene.add(mainLight);
 
-const blueLight = new THREE.PointLight(
-  0x477dff,
-  45,
-  35
-);
-
+const blueLight = new THREE.PointLight(0x477dff, 45, 35);
 blueLight.position.set(-8, 3, 3);
 scene.add(blueLight);
 
-const purpleLight = new THREE.PointLight(
-  0x9b55ff,
-  35,
-  35
-);
-
+const purpleLight = new THREE.PointLight(0x9b55ff, 35, 35);
 purpleLight.position.set(7, -4, -5);
 scene.add(purpleLight);
 
-const cyanLight = new THREE.PointLight(
-  0x56e6ff,
-  20,
-  25
-);
-
+const cyanLight = new THREE.PointLight(0x56e6ff, 20, 25);
 cyanLight.position.set(0, 5, 5);
 scene.add(cyanLight);
 
-/* REFLECTION ENVIRONMENT */
+/* =========================================
+   REFLECTION ENVIRONMENT
+   ========================================= */
 
 const pmrem = new THREE.PMREMGenerator(renderer);
 const environment = new RoomEnvironment();
 
-scene.environment = pmrem.fromScene(
-  environment,
-  0.04
-).texture;
+scene.environment = pmrem.fromScene(environment, 0.04).texture;
 
 environment.dispose();
 pmrem.dispose();
@@ -159,12 +174,6 @@ const chromeMaterial = new THREE.MeshPhysicalMaterial({
   roughness: 0.12,
   clearcoat: 1,
   clearcoatRoughness: 0.08
-});
-
-const darkMaterial = new THREE.MeshStandardMaterial({
-  color: 0x111827,
-  metalness: 0.85,
-  roughness: 0.25
 });
 
 const blueMaterial = new THREE.MeshPhysicalMaterial({
@@ -184,7 +193,7 @@ const energyMaterial = new THREE.MeshBasicMaterial({
 });
 
 /* =========================================
-   MAIN UNIVERSE
+   UNIVERSE
    ========================================= */
 
 const universe = new THREE.Group();
@@ -216,8 +225,7 @@ const stars = new THREE.Points(
     color: 0xc4d8ff,
     size: 0.055,
     transparent: true,
-    opacity: 0.8,
-    sizeAttenuation: true
+    opacity: 0.8
   })
 );
 
@@ -251,8 +259,6 @@ outerRing.rotation.x = 0.35;
 
 portal.add(mainRing, innerRing, outerRing);
 
-/* ENERGY RING */
-
 const energyRing = new THREE.Mesh(
   new THREE.TorusGeometry(2.95, 0.012, 8, 180),
   energyMaterial
@@ -276,8 +282,6 @@ const core = new THREE.Mesh(
 
 portal.add(core);
 
-/* INNER CORE WIREFRAME */
-
 const coreWire = new THREE.Mesh(
   new THREE.IcosahedronGeometry(0.95, 1),
   new THREE.MeshBasicMaterial({
@@ -291,7 +295,7 @@ const coreWire = new THREE.Mesh(
 portal.add(coreWire);
 
 /* =========================================
-   PORTAL GLOW
+   GLOW TEXTURE
    ========================================= */
 
 function createGlowTexture() {
@@ -334,7 +338,7 @@ portalGlow.position.z = -0.5;
 portal.add(portalGlow);
 
 /* =========================================
-   CHROME TECHNORA LOGO
+   TECHNORA CHROME LOGO
    ========================================= */
 
 const logoGroup = new THREE.Group();
@@ -342,22 +346,38 @@ portal.add(logoGroup);
 
 const logoTextureLoader = new THREE.TextureLoader();
 
+let logoWidth = 5.8;
+let logoHeight = 3.2;
+
 logoTextureLoader.load(
-  "./assets/technora-chrome-logo.png",
+  "./assets/technora-logo.png",
 
   (texture) => {
     texture.colorSpace = THREE.SRGBColorSpace;
-    texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+    texture.anisotropy =
+      renderer.capabilities.getMaxAnisotropy();
+
+    const imageAspect =
+      texture.image.width / texture.image.height;
+
+    const maxWidth = 5.8;
+    const maxHeight = 3.2;
+
+    if (imageAspect > maxWidth / maxHeight) {
+      logoWidth = maxWidth;
+      logoHeight = maxWidth / imageAspect;
+    } else {
+      logoHeight = maxHeight;
+      logoWidth = maxHeight * imageAspect;
+    }
 
     const logoGeometry = new THREE.PlaneGeometry(
-      5.8,
-      3.2
+      logoWidth,
+      logoHeight
     );
 
-    /*
-      Layered transparent planes create
-      a visual depth / extrusion effect.
-    */
+    /* DEPTH LAYERS */
 
     for (let i = 4; i >= 1; i--) {
       const depthMaterial = new THREE.MeshBasicMaterial({
@@ -371,21 +391,21 @@ logoTextureLoader.load(
         toneMapped: false
       });
 
-      const depthLayer = new THREE.Mesh(
+      const layer = new THREE.Mesh(
         logoGeometry,
         depthMaterial
       );
 
-      depthLayer.position.set(
+      layer.position.set(
         0,
         -i * 0.012,
         0.8 - i * 0.035
       );
 
-      logoGroup.add(depthLayer);
+      logoGroup.add(layer);
     }
 
-    /* MAIN ORIGINAL LOGO */
+    /* ORIGINAL LOGO */
 
     const logoMaterial = new THREE.MeshBasicMaterial({
       map: texture,
@@ -401,15 +421,16 @@ logoTextureLoader.load(
       logoMaterial
     );
 
-    logoMesh.position.set(0, 0, 0.96);
-    logoMesh.userData.isLogo = true;
-
+    logoMesh.position.z = 0.96;
     logoGroup.add(logoMesh);
 
-    /* SOFT BLUE LIGHT BEHIND LOGO */
+    /* LOGO GLOW */
 
     const logoGlow = new THREE.Mesh(
-      new THREE.PlaneGeometry(6.8, 3.8),
+      new THREE.PlaneGeometry(
+        logoWidth * 1.2,
+        logoHeight * 1.2
+      ),
       new THREE.MeshBasicMaterial({
         map: glowTexture,
         color: 0x4d85ff,
@@ -420,22 +441,19 @@ logoTextureLoader.load(
       })
     );
 
-    logoGlow.position.set(0, 0, 0.68);
+    logoGlow.position.z = 0.68;
     logoGroup.add(logoGlow);
   },
 
   undefined,
 
   (error) => {
-    console.error(
-      "TECHNORA chrome logo could not load:",
-      error
-    );
+    console.error("TECHNORA logo could not load:", error);
   }
 );
 
 /* =========================================
-   3D OBJECT LABELS
+   LABELS
    ========================================= */
 
 function createLabel(text) {
@@ -446,12 +464,9 @@ function createLabel(text) {
 
   const context = labelCanvas.getContext("2d");
 
-  context.clearRect(0, 0, 512, 128);
-
   context.font = "bold 43px Arial";
   context.textAlign = "center";
   context.textBaseline = "middle";
-
   context.fillStyle = "#ffffff";
   context.shadowColor = "#6c8dff";
   context.shadowBlur = 22;
@@ -459,8 +474,6 @@ function createLabel(text) {
   context.fillText(text, 256, 64);
 
   const texture = new THREE.CanvasTexture(labelCanvas);
-
-  texture.colorSpace = THREE.SRGBColorSpace;
 
   const sprite = new THREE.Sprite(
     new THREE.SpriteMaterial({
@@ -477,7 +490,7 @@ function createLabel(text) {
 }
 
 /* =========================================
-   DESTINATION INFORMATION
+   DESTINATION CONTENT
    ========================================= */
 
 const destinations = {
@@ -485,53 +498,47 @@ const destinations = {
     title: "ABOUT TECHNORA",
     description:
       "Discover the vision, creativity and technology behind TECHNORA 4.0.",
-    details:
-      "INNOVATION • CREATIVITY • TECHNOLOGY"
+    details: "INNOVATION • CREATIVITY • TECHNOLOGY"
   },
 
   EVENTS: {
     title: "EVENTS",
     description:
       "Explore the events and experiences of TECHNORA 4.0.",
-    details:
-      "EVENT INFORMATION WILL BE UPDATED HERE."
+    details: "EVENT INFORMATION WILL BE UPDATED HERE."
   },
 
   SCHEDULE: {
     title: "SCHEDULE",
     description:
       "Your guide to the TECHNORA 4.0 programme.",
-    details:
-      "PROGRAMME AND TIMINGS WILL BE ANNOUNCED HERE."
+    details: "PROGRAMME AND TIMINGS WILL BE ANNOUNCED HERE."
   },
 
   GALLERY: {
     title: "GALLERY",
     description:
       "A space for moments, memories and highlights.",
-    details:
-      "EVENT PHOTOS AND VIDEOS WILL APPEAR HERE."
+    details: "EVENT PHOTOS AND VIDEOS WILL APPEAR HERE."
   },
 
   TEAM: {
     title: "OUR TEAM",
     description:
       "Meet the people working together to create TECHNORA 4.0.",
-    details:
-      "TEAM DETAILS WILL BE ADDED HERE."
+    details: "TEAM DETAILS WILL BE ADDED HERE."
   },
 
   REGISTER: {
     title: "GET INVOLVED",
     description:
       "Discover how to participate in TECHNORA 4.0.",
-    details:
-      "REGISTRATION INFORMATION WILL BE ADDED HERE."
+    details: "REGISTRATION INFORMATION WILL BE ADDED HERE."
   }
 };
 
 /* =========================================
-   INTERACTIVE 3D DESTINATIONS
+   3D DESTINATION OBJECTS
    ========================================= */
 
 const objectData = [
@@ -586,18 +593,12 @@ objectData.forEach((item, index) => {
 
   group.userData.destination = item.name;
 
-  group.position.set(item.x, item.y, item.z);
-
   const mesh = new THREE.Mesh(
     item.geometry,
     index % 2 === 0 ? chromeMaterial : blueMaterial
   );
 
-  mesh.userData.destination = item.name;
-
   group.add(mesh);
-
-  /* ORBIT RING */
 
   const orbit = new THREE.Mesh(
     new THREE.TorusGeometry(1.05, 0.018, 8, 80),
@@ -607,11 +608,7 @@ objectData.forEach((item, index) => {
   orbit.rotation.x = Math.PI / 2.5;
   group.add(orbit);
 
-  /* LABEL */
-
   group.add(createLabel(item.name));
-
-  /* ENERGY GLOW */
 
   const objectGlow = new THREE.PointLight(
     index % 2 === 0 ? 0x6b9cff : 0x8b60ff,
@@ -627,7 +624,65 @@ objectData.forEach((item, index) => {
 });
 
 /* =========================================
-   FLOATING PARTICLES
+   RESPONSIVE OBJECT POSITIONS
+   ========================================= */
+
+function getResponsivePositions() {
+  const aspect = screen.aspect;
+
+  if (aspect < 0.55) {
+    return [
+      [-2.0, 6.2, 0],
+      [2.0, 6.2, -1],
+      [-2.0, 2.4, -1],
+      [2.0, 2.4, 0],
+      [-1.8, -3.0, -1],
+      [1.8, -3.0, 0]
+    ];
+  }
+
+  if (aspect < 0.8) {
+    return [
+      [-2.7, 5.7, 0],
+      [2.7, 5.7, -1],
+      [-2.7, 1.7, -1],
+      [2.7, 1.7, 0],
+      [-2.0, -4.3, -1],
+      [2.0, -4.3, 0]
+    ];
+  }
+
+  if (aspect < 1.1) {
+    return [
+      [-4.0, 5.0, 0],
+      [4.0, 5.0, -1],
+      [-4.0, 0.5, -1],
+      [4.0, 0.5, 0],
+      [-2.5, -4.8, -1],
+      [2.5, -4.8, 0]
+    ];
+  }
+
+  if (aspect < 1.5) {
+    return [
+      [-5.0, 3.7, 0],
+      [5.0, 3.7, -1],
+      [-5.0, -1.1, -1],
+      [5.0, -1.1, 0],
+      [-2.6, -4.7, -1],
+      [2.6, -4.7, 0]
+    ];
+  }
+
+  return objectData.map((item) => [
+    item.x,
+    item.y,
+    item.z
+  ]);
+}
+
+/* =========================================
+   PARTICLES
    ========================================= */
 
 const particleGeometry = new THREE.BufferGeometry();
@@ -662,91 +717,92 @@ const particleField = new THREE.Points(
 universe.add(particleField);
 
 /* =========================================
-   CAMERA RESPONSIVENESS
-   ========================================= */
-
-function updateResponsiveLayout() {
-  const mobile = isMobile();
-
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.position.copy(getHomeCameraPosition());
-
-  camera.updateProjectionMatrix();
-
-  if (mobile) {
-    const mobilePositions = [
-      [-3.3, 5.2, 0],
-      [3.3, 5.2, -1],
-      [-3.3, 1.2, -1],
-      [3.3, 1.2, 0],
-      [-2.0, -4.7, -1],
-      [2.0, -4.7, 0]
-    ];
-
-    clickableObjects.forEach((group, index) => {
-      group.position.set(...mobilePositions[index]);
-    });
-  } else {
-    clickableObjects.forEach((group, index) => {
-      const item = objectData[index];
-
-      group.position.set(
-        item.x,
-        item.y,
-        item.z
-      );
-    });
-  }
-
-  if (!exploring && !activeTween) {
-    cameraTarget.set(0, 0, 0);
-    camera.lookAt(cameraTarget);
-  }
-
-  renderer.setSize(window.innerWidth, window.innerHeight);
-
-  renderer.setPixelRatio(
-    Math.min(
-      window.devicePixelRatio || 1,
-      mobile ? 1.5 : 2
-    )
-  );
-}
-
-/* =========================================
-   CAMERA MOVEMENT SYSTEM
+   CAMERA STATE
    ========================================= */
 
 let activeTween = null;
+let entered = false;
+let exploring = false;
+let selectedObject = null;
+
+let pointerX = 0;
+let pointerY = 0;
 
 function setCamera(position, target, duration, callback) {
   activeTween = {
     startPosition: camera.position.clone(),
     endPosition: position.clone(),
-
     startTarget: cameraTarget.clone(),
     endTarget: target.clone(),
-
     startTime: performance.now(),
     duration,
-
     callback
   };
 }
 
 /* =========================================
-   INTERACTION STATE
+   RESPONSIVE CAMERA AND LAYOUT
+   ========================================= */
+
+function updateResponsiveLayout() {
+  updateScreenInfo();
+
+  camera.aspect = screen.aspect;
+
+  /*
+    Adjust field of view on narrow screens
+    so more of the scene remains visible.
+  */
+
+  camera.fov = screen.aspect < 0.65 ? 62 : 55;
+
+  camera.updateProjectionMatrix();
+
+  const positions = getResponsivePositions();
+
+  clickableObjects.forEach((group, index) => {
+    group.position.set(...positions[index]);
+  });
+
+  /*
+    Scale the universe slightly for narrow
+    screens while keeping objects clickable.
+  */
+
+  let universeScale = 1;
+
+  if (screen.aspect < 0.55) {
+    universeScale = 0.78;
+  } else if (screen.aspect < 0.8) {
+    universeScale = 0.88;
+  } else if (screen.aspect < 1.1) {
+    universeScale = 0.94;
+  }
+
+  universe.scale.setScalar(universeScale);
+
+  if (!exploring && !activeTween) {
+    camera.position.copy(getHomeCameraPosition());
+    cameraTarget.set(0, 0, 0);
+    camera.lookAt(cameraTarget);
+  }
+
+  renderer.setSize(screen.width, screen.height);
+
+  renderer.setPixelRatio(
+    Math.min(
+      window.devicePixelRatio || 1,
+      isMobile() ? 1.5 : 2
+    )
+  );
+}
+
+/* =========================================
+   DESTINATION INTERACTION
    ========================================= */
 
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
-
-let selectedObject = null;
-let entered = false;
-let exploring = false;
-
-let pointerX = 0;
-let pointerY = 0;
 
 function findDestinationParent(object) {
   let parent = object;
@@ -757,10 +813,6 @@ function findDestinationParent(object) {
 
   return parent;
 }
-
-/* =========================================
-   OPEN DESTINATION
-   ========================================= */
 
 function openDestination(group) {
   if (!entered || exploring) return;
@@ -788,7 +840,7 @@ function openDestination(group) {
     new THREE.Vector3(
       0,
       1.2,
-      isMobile() ? 5.5 : 4
+      isMobile() ? 6.5 : 4
     )
   );
 
@@ -803,11 +855,9 @@ function openDestination(group) {
   );
 }
 
-/* =========================================
-   RETURN TO UNIVERSE
-   ========================================= */
-
 function returnToUniverse() {
+  if (!exploring) return;
+
   exploring = false;
   selectedObject = null;
 
@@ -824,7 +874,7 @@ function returnToUniverse() {
 }
 
 /* =========================================
-   ENTER THE UNIVERSE
+   ENTER EXPERIENCE
    ========================================= */
 
 enterButton.addEventListener("click", () => {
@@ -836,8 +886,8 @@ enterButton.addEventListener("click", () => {
   document.body.classList.add("entered");
 
   setTimeout(() => {
-    navigation.style.opacity = "1";
-    objectHint.style.opacity = "1";
+    if (navigation) navigation.style.opacity = "1";
+    if (objectHint) objectHint.style.opacity = "1";
   }, 700);
 
   setCamera(
@@ -845,28 +895,23 @@ enterButton.addEventListener("click", () => {
     new THREE.Vector3(0, 0, 0),
     1600,
     () => {
-      loadingScreen.classList.add("hidden");
+      if (loadingScreen) {
+        loadingScreen.classList.add("hidden");
+      }
     }
   );
 });
 
-backButton.addEventListener(
-  "click",
-  returnToUniverse
-);
-
-homeButton.addEventListener(
-  "click",
-  returnToUniverse
-);
+backButton?.addEventListener("click", returnToUniverse);
+homeButton?.addEventListener("click", returnToUniverse);
 
 /* =========================================
-   MOUSE AND TOUCH INTERACTION
+   POINTER AND TOUCH CONTROLS
    ========================================= */
 
 canvas.addEventListener("pointermove", (event) => {
-  pointerX = (event.clientX / window.innerWidth - 0.5) * 2;
-  pointerY = (event.clientY / window.innerHeight - 0.5) * 2;
+  pointerX = (event.clientX / screen.width - 0.5) * 2;
+  pointerY = (event.clientY / screen.height - 0.5) * 2;
 
   pointer.x = pointerX;
   pointer.y = -pointerY;
@@ -880,9 +925,9 @@ canvas.addEventListener("pointermove", (event) => {
     true
   );
 
-  const found = intersects.some((hit) => {
-    return Boolean(findDestinationParent(hit.object));
-  });
+  const found = intersects.some((hit) =>
+    Boolean(findDestinationParent(hit.object))
+  );
 
   canvas.style.cursor = found ? "pointer" : "grab";
 });
@@ -890,8 +935,8 @@ canvas.addEventListener("pointermove", (event) => {
 canvas.addEventListener("pointerdown", (event) => {
   if (!entered || exploring) return;
 
-  pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
-  pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
+  pointer.x = (event.clientX / screen.width) * 2 - 1;
+  pointer.y = -(event.clientY / screen.height) * 2 + 1;
 
   raycaster.setFromCamera(pointer, camera);
 
@@ -911,12 +956,12 @@ canvas.addEventListener("pointerdown", (event) => {
 });
 
 /* =========================================
-   INTRO POSTER PARALLAX
+   POSTER PARALLAX
    ========================================= */
 
 if (posterFrame) {
   posterFrame.addEventListener("pointermove", (event) => {
-    if (window.innerWidth <= 650) return;
+    if (isMobile()) return;
 
     const rect = posterFrame.getBoundingClientRect();
 
@@ -936,7 +981,7 @@ if (posterFrame) {
 }
 
 /* =========================================
-   KEYBOARD CONTROLS
+   KEYBOARD
    ========================================= */
 
 window.addEventListener("keydown", (event) => {
@@ -946,7 +991,7 @@ window.addEventListener("keydown", (event) => {
 });
 
 /* =========================================
-   MAIN ANIMATION LOOP
+   ANIMATION LOOP
    ========================================= */
 
 const clock = new THREE.Clock();
@@ -956,14 +1001,13 @@ function animate() {
 
   const elapsed = clock.getElapsedTime();
 
-  /* PORTAL MOVEMENT */
+  /* PORTAL */
 
   portal.rotation.y = elapsed * 0.12;
 
   mainRing.rotation.z = elapsed * 0.18;
   innerRing.rotation.z = -elapsed * 0.24;
   outerRing.rotation.z = elapsed * 0.12;
-
   energyRing.rotation.z = -elapsed * 0.15;
 
   /* CORE */
@@ -978,7 +1022,7 @@ function animate() {
     1 + Math.sin(elapsed * 1.5) * 0.045
   );
 
-  /* LOGO FLOAT */
+  /* LOGO */
 
   logoGroup.position.y =
     Math.sin(elapsed * 1.1) * 0.09;
@@ -991,7 +1035,7 @@ function animate() {
   portalGlow.material.opacity =
     0.75 + Math.sin(elapsed * 1.4) * 0.15;
 
-  /* LIGHT PULSES */
+  /* LIGHTS */
 
   blueLight.intensity =
     38 + Math.sin(elapsed * 1.5) * 8;
@@ -1002,12 +1046,12 @@ function animate() {
   cyanLight.intensity =
     18 + Math.sin(elapsed * 2) * 5;
 
-  /* STARS AND PARTICLES */
+  /* PARTICLES */
 
   stars.rotation.y = elapsed * 0.003;
   particleField.rotation.y = elapsed * 0.035;
 
-  /* FLOATING DESTINATIONS */
+  /* DESTINATIONS */
 
   clickableObjects.forEach((group, index) => {
     const speed = 0.35 + index * 0.04;
@@ -1017,9 +1061,8 @@ function animate() {
     group.rotation.x =
       Math.sin(elapsed * 0.6 + index) * 0.15;
 
-    const baseY = isMobile()
-      ? [-5.2, -5.2, 1.2, 1.2, -4.7, -4.7][index]
-      : objectData[index].y;
+    const positions = getResponsivePositions();
+    const baseY = positions[index][1];
 
     group.position.y =
       baseY + Math.sin(elapsed * 0.8 + index) * 0.16;
@@ -1035,7 +1078,7 @@ function animate() {
       (-pointerY * 0.018 - universe.rotation.x) * 0.025;
   }
 
-  /* CAMERA TWEEN */
+  /* CAMERA TRANSITION */
 
   if (activeTween) {
     const tween = activeTween;
@@ -1076,23 +1119,33 @@ function animate() {
 }
 
 /* =========================================
-   START EXPERIENCE
+   START
    ========================================= */
 
 updateResponsiveLayout();
-
 animate();
 
-loadingScreen.classList.add("hidden");
+if (loadingScreen) {
+  loadingScreen.classList.add("hidden");
+}
 
 /* =========================================
-   RESIZE HANDLING
+   RESIZE AND ROTATION
    ========================================= */
 
-window.addEventListener("resize", () => {
-  updateResponsiveLayout();
-});
+let resizeTimeout;
 
-window.addEventListener("orientationchange", () => {
-  setTimeout(updateResponsiveLayout, 200);
-});
+function handleResize() {
+  clearTimeout(resizeTimeout);
+
+  resizeTimeout = setTimeout(() => {
+    updateResponsiveLayout();
+  }, 120);
+}
+
+window.addEventListener("resize", handleResize);
+
+window.addEventListener(
+  "orientationchange",
+  handleResize
+);
