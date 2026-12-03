@@ -4,194 +4,109 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#050608">
-  <meta name="description" content="TECHNORA 4.0 - A futuristic technology experience">
-  <title>TECHNORA 4.0 | Beyond The Future</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#030407">
+
+  <title>TECHNORA 4.0 — Enter The Future</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
 </head>
 
 <body>
 
-  <div class="noise"></div>
-  <div class="cursor-glow"></div>
+  <!-- THE 3D UNIVERSE -->
+  <canvas id="universe"></canvas>
 
-  <header class="navbar">
-    <a href="#home" class="brand">T<span>/</span>4</a>
+  <!-- INTRO SCREEN -->
+  <div class="intro-screen" id="intro">
 
-    <nav class="nav-links">
-      <a href="#about">ABOUT</a>
-      <a href="#events">EVENTS</a>
-      <a href="#experience">EXPERIENCE</a>
-      <a href="#contact">CONTACT</a>
-    </nav>
+    <div class="intro-top">
+      <span>TECHNORA / 004</span>
+      <span>AN INTERACTIVE EXPERIENCE</span>
+    </div>
 
-    <a href="#register" class="nav-register">JOIN THE FUTURE ↗</a>
+    <div class="intro-center">
+      <p class="intro-eyebrow">WELCOME TO THE NEXT DIMENSION</p>
 
-    <button class="menu-toggle" aria-label="Open menu">☰</button>
+      <h1 class="chrome-title">
+        TECHNORA <span>4.0</span>
+      </h1>
+
+      <p class="intro-subtitle">
+        THE FUTURE IS YOURS TO EXPLORE
+      </p>
+
+      <button id="enterButton" class="enter-button">
+        <span>ENTER THE UNIVERSE</span>
+        <span>↗</span>
+      </button>
+    </div>
+
+    <div class="intro-bottom">
+      <span>MOVE YOUR CURSOR TO EXPLORE</span>
+      <span>SCROLL / INTERACT / DISCOVER</span>
+    </div>
+
+  </div>
+
+  <!-- UNIVERSE HEADER -->
+  <header class="universe-header">
+    <a href="#" class="mini-logo">T<span>/</span>4</a>
+    <span class="world-status">● UNIVERSE ONLINE</span>
+    <button id="homeButton" class="home-button">EXIT EXPLORATION ↗</button>
   </header>
 
-  <main>
+  <!-- 3D OBJECT INFORMATION -->
+  <div class="object-hint" id="objectHint">
+    SELECT AN OBJECT TO EXPLORE
+  </div>
 
-    <!-- HERO -->
-    <section class="hero" id="home">
+  <!-- CONTENT INSIDE THE 3D WORLD -->
+  <section class="inside-panel" id="insidePanel" aria-hidden="true">
 
-      <div class="hero-grid"></div>
-      <div class="orb orb-one"></div>
-      <div class="orb orb-two"></div>
+    <button id="backButton" class="back-button">
+      ← BACK TO UNIVERSE
+    </button>
 
-      <div class="hero-topline">
-        <span>THE FUTURE IS NOT WAITING</span>
-        <span class="live-status">● SYSTEM ONLINE</span>
-      </div>
+    <div class="panel-content">
+      <p class="panel-eyebrow" id="panelEyebrow">DISCOVER / 001</p>
+      <h2 id="panelTitle">WELCOME</h2>
+      <p id="panelDescription">
+        Discover the TECHNORA experience.
+      </p>
+      <div id="panelDetails"></div>
+    </div>
 
-      <div class="hero-content">
+  </section>
 
-        <div class="edition">
-          <span class="edition-line"></span>
-          AN EVOLUTION OF TECHNOLOGY
-          <span class="edition-line"></span>
-        </div>
+  <!-- NAVIGATION -->
+  <div class="universe-navigation" id="universeNavigation">
+    <span>01</span>
+    <span class="navigation-line"></span>
+    <span>EXPLORE THE UNIVERSE</span>
+  </div>
 
-        <h1 class="chrome-title">
-          TECHNORA
-          <span class="chrome-number">4.0</span>
-        </h1>
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-logo">T/4</div>
+    <p>INITIALIZING UNIVERSE</p>
+    <div class="loading-track">
+      <span></span>
+    </div>
+  </div>
 
-        <div class="hero-bottom">
-          <p class="hero-description">
-            Beyond imagination. Beyond boundaries.
-            Enter a new dimension of innovation.
-          </p>
-
-          <a href="#about" class="explore-button">
-            EXPLORE THE UNKNOWN
-            <span>↗</span>
-          </a>
-        </div>
-
-      </div>
-
-      <div class="hero-footer">
-        <span>INNOVATE / CREATE / TRANSFORM</span>
-        <span>SCROLL TO EXPLORE ↓</span>
-        <span>EST. 4.0</span>
-      </div>
-
-      <div class="side-label">FUTURE LOADING — 004</div>
-
-    </section>
-
-    <!-- ABOUT -->
-    <section class="section about-section" id="about">
-
-      <div class="section-label">01 / THE BEGINNING</div>
-
-      <div class="about-layout">
-
-        <div>
-          <p class="eyebrow">WELCOME TO A NEW DIMENSION</p>
-          <h2>THINK<br>BEYOND<br><span>LIMITS.</span></h2>
-        </div>
-
-        <div class="about-copy">
-          <div class="orbit-symbol">✳</div>
-          <p>
-            A space where technology meets imagination.
-            Discover ideas, creativity and innovation
-            through an experience designed to challenge
-            what you think is possible.
-          </p>
-          <a href="#events" class="text-link">DISCOVER MORE ↗</a>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- EVENTS -->
-    <section class="section events-section" id="events">
-
-      <div class="section-label">02 / WHAT'S HAPPENING</div>
-
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">EXPLORE THE POSSIBILITIES</p>
-          <h2>ENTER THE<br><span>ARENA.</span></h2>
-        </div>
-        <p class="heading-note">
-          Ideas become experiences.<br>
-          Creativity becomes reality.
-        </p>
-      </div>
-
-      <div class="event-grid">
-
-        <article class="event-card">
-          <span class="card-number">01</span>
-          <div class="card-symbol">⌘</div>
-          <h3>TECHNICAL<br>EVENTS</h3>
-          <p>Challenge your skills. Discover new possibilities.</p>
-          <span class="card-arrow">↗</span>
-        </article>
-
-        <article class="event-card featured-card">
-          <span class="card-number">02</span>
-          <div class="card-symbol">✳</div>
-          <h3>CREATIVE<br>ARENA</h3>
-          <p>Imagine without limits. Create something extraordinary.</p>
-          <span class="card-arrow">↗</span>
-        </article>
-
-        <article class="event-card">
-          <span class="card-number">03</span>
-          <div class="card-symbol">◈</div>
-          <h3>INNOVATION<br>ZONE</h3>
-          <p>Explore the ideas shaping tomorrow.</p>
-          <span class="card-arrow">↗</span>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section class="experience-section" id="experience">
-
-      <div class="experience-content">
-        <p class="eyebrow">03 / THE EXPERIENCE</p>
-        <div class="glowing-ring">
-          <span>4.0</span>
-        </div>
-        <h2>NOT JUST AN EVENT.<br><span>AN EXPERIENCE.</span></h2>
-        <p>Step into the extraordinary.</p>
-      </div>
-
-    </section>
-
-    <!-- REGISTER -->
-    <section class="section register-section" id="register">
-
-      <div class="section-label">04 / YOUR NEXT MOVE</div>
-
-      <p class="eyebrow">THE FUTURE HAS A PLACE FOR YOU</p>
-      <h2>BE PART OF<br><span>THE REVOLUTION.</span></h2>
-
-      <a href="#contact" class="main-cta">
-        JOIN TECHNORA 4.0 <span>↗</span>
-      </a>
-
-    </section>
-
-  </main>
-
-  <footer id="contact">
-    <a href="#home" class="footer-logo">TECHNORA <span>4.0</span></a>
-    <p>DESIGNED FOR THE FUTURE.</p>
-    <a href="#home" class="back-top">BACK TO TOP ↑</a>
-  </footer>
-
-  <script src="script.js"></script>
+  <script type="module" src="script.js"></script>
 
 </body>
 </html>
