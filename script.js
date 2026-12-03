@@ -592,6 +592,7 @@ function animate() {
 }
 
 animate();
+loadingScreen.classList.add("hidden");
 
 // Responsive sizing
 window.addEventListener("resize", () => {
