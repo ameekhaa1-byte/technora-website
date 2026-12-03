@@ -1,94 +1,280 @@
-const menuToggle = document.querySelector("#menuToggle");
-const nav = document.querySelector("#nav");
-if (menuToggle && nav) {
-  menuToggle.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
-    menuToggle.setAttribute("aria-expanded", String(open));
-    menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
-  });
-  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-    nav.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-  }));
-}
 
-// Soft pointer lighting and sculpture movement on devices with a mouse.
-if (window.matchMedia("(pointer:fine)").matches) {
-  document.addEventListener("pointermove", event => {
-    document.documentElement.style.setProperty("--mx", `${event.clientX}px`);
-    document.documentElement.style.setProperty("--my", `${event.clientY}px`);
-    const object = document.querySelector("#chromeObject");
-    if (object) {
-      const x = (event.clientX / window.innerWidth - .5) * 9;
-      const y = (event.clientY / window.innerHeight - .5) * -9;
-      object.style.marginLeft = `${x}px`;
-      object.style.marginTop = `${y}px`;
-    }
-    document.querySelectorAll(".portal-card").forEach(card => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty("--px", `${event.clientX - rect.left}px`);
-      card.style.setProperty("--py", `${event.clientY - rect.top}px`);
-    });
-  });
-}
+// ======================================
+// TECHNORA 4.0 — INTERACTIVE EXPERIENCE
+// ======================================
 
-const worlds = {
-  technical: {
-    number: "DIMENSION 01 / TECH",
-    title: "TECHNICAL",
-    description: "Challenge your logic. Build what's next."
+const loader = document.getElementById("loader");
+const posterFrame = document.getElementById("posterFrame");
+const portal = document.getElementById("portal");
+const closePortal = document.getElementById("closePortal");
+
+const portalTag = document.getElementById("portalTag");
+const portalTitle = document.getElementById("portalTitle");
+const portalDescription = document.getElementById("portalDescription");
+const portalDetails = document.getElementById("portalDetails");
+
+const soundBtn = document.getElementById("soundBtn");
+
+// ======================================
+// LOADING SCREEN
+// ======================================
+
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    loader.classList.add("hide");
+  }, 1200);
+});
+
+// ======================================
+// SECTION INFORMATION
+// ======================================
+
+const sections = {
+
+  about: {
+    tag: "DISCOVER TECHNORA",
+    title: "BEYOND LIMITS.",
+    description:
+      "TECHNORA 4.0 is a celebration of technology, creativity and innovation. Explore a world where imagination meets the future.",
+    cards: [
+      {
+        title: "TECHNOLOGY",
+        text: "Discover new ideas, digital possibilities and emerging technologies."
+      },
+      {
+        title: "CREATIVITY",
+        text: "Experience imagination, design and creative expression."
+      },
+      {
+        title: "INNOVATION",
+        text: "Explore ideas that inspire the next generation."
+      }
+    ]
   },
-  creative: {
-    number: "DIMENSION 02 / CREATE",
-    title: "CREATIVE",
-    description: "Turn imagination into something extraordinary."
+
+  events: {
+    tag: "THE EVENT EXPERIENCE",
+    title: "EXPLORE EVENTS.",
+    description:
+      "Discover the event categories and activities of TECHNORA 4.0.",
+    cards: [
+      {
+        title: "TECHNICAL EVENTS",
+        text: "Technical competitions and technology-focused activities. Event details coming soon."
+      },
+      {
+        title: "NON-TECHNICAL EVENTS",
+        text: "Creative and engaging challenges. Event details coming soon."
+      },
+      {
+        title: "WORKSHOPS",
+        text: "Learning and exploring new possibilities. Details coming soon."
+      }
+    ]
   },
-  gaming: {
-    number: "DIMENSION 03 / PLAY",
-    title: "GAMING",
-    description: "Think fast. Play smart. Own the moment."
+
+  experience: {
+    tag: "THE TECHNORA UNIVERSE",
+    title: "IMAGINE MORE.",
+    description:
+      "Step into an immersive experience celebrating digital art, creativity and the future of technology.",
+    cards: [
+      {
+        title: "CREATE",
+        text: "Turn your imagination into something extraordinary."
+      },
+      {
+        title: "EXPLORE",
+        text: "Discover new ideas and possibilities."
+      },
+      {
+        title: "CONNECT",
+        text: "Meet creative minds and technology enthusiasts."
+      }
+    ]
+  },
+
+  register: {
+    tag: "BE PART OF IT",
+    title: "JOIN THE FUTURE.",
+    description:
+      "Be part of TECHNORA 4.0. Registration information and official participation details will be announced here.",
+    cards: [
+      {
+        title: "DATE",
+        text: "13 January — as displayed on the event poster."
+      },
+      {
+        title: "REGISTRATION",
+        text: "Official registration details coming soon."
+      },
+      {
+        title: "UPDATES",
+        text: "Stay tuned for announcements and event information."
+      }
+    ]
   }
+
 };
 
-const transition = document.querySelector("#worldTransition");
-const panel = document.querySelector("#worldPanel");
-const worldName = document.querySelector("#worldName");
-const worldNumber = document.querySelector("#worldNumber");
-const worldTitle = document.querySelector("#worldTitle");
-const worldDescription = document.querySelector("#worldDescription");
-const worldClose = document.querySelector("#worldClose");
+// ======================================
+// OPEN INTERACTIVE PORTALS
+// ======================================
 
-function enterWorld(key) {
-  const world = worlds[key];
-  if (!world) return;
-  worldName.textContent = world.title;
-  worldNumber.textContent = world.number;
-  worldTitle.textContent = world.title;
-  worldDescription.textContent = world.description;
-  transition.classList.add("active");
-  transition.setAttribute("aria-hidden", "false");
-  document.body.classList.add("locked");
-  window.setTimeout(() => {
-    transition.classList.remove("active");
-    panel.classList.add("active");
-    panel.setAttribute("aria-hidden", "false");
-    worldClose.focus();
-  }, 850);
+function openPortal(sectionName) {
+
+  const data = sections[sectionName];
+
+  if (!data) return;
+
+  portalTag.textContent = data.tag;
+  portalTitle.textContent = data.title;
+  portalDescription.textContent = data.description;
+
+  portalDetails.innerHTML = "";
+
+  data.cards.forEach(card => {
+
+    const cardElement = document.createElement("div");
+
+    cardElement.className = "detail-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = card.title;
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = card.text;
+
+    cardElement.appendChild(heading);
+    cardElement.appendChild(paragraph);
+
+    portalDetails.appendChild(cardElement);
+
+  });
+
+  portal.classList.add("active");
+
+  document.body.style.overflow = "hidden";
+
 }
-function closeWorld() {
-  panel.classList.remove("active");
-  panel.setAttribute("aria-hidden", "true");
-  transition.classList.add("active");
-  window.setTimeout(() => {
-    transition.classList.remove("active");
-    transition.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("locked");
-  }, 450);
-}
-document.querySelectorAll(".portal-card").forEach(card => {
-  card.addEventListener("click", () => enterWorld(card.dataset.world));
+
+// ======================================
+// POSTER HOTSPOT CLICKS
+// ======================================
+
+document.querySelectorAll(".hotspot").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    const section = button.dataset.section;
+
+    openPortal(section);
+
+  });
+
 });
-worldClose.addEventListener("click", closeWorld);
+
+// ======================================
+// CLOSE PORTAL
+// ======================================
+
+function returnToPoster() {
+
+  portal.classList.remove("active");
+
+  document.body.style.overflow = "";
+
+}
+
+closePortal.addEventListener("click", returnToPoster);
+
+// ESCAPE KEY
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && panel.classList.contains("active")) closeWorld();
+
+  if (event.key === "Escape") {
+    returnToPoster();
+  }
+
 });
+
+// ======================================
+// 3D MOUSE MOVEMENT
+// ======================================
+
+const posterExperience =
+  document.querySelector(".poster-experience");
+
+posterExperience.addEventListener("mousemove", event => {
+
+  if (window.innerWidth <= 650) return;
+
+  const rect = posterFrame.getBoundingClientRect();
+
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+
+  const centerX = rect.width / 2;
+  const centerY = rect.height / 2;
+
+  const rotateY = ((x - centerX) / centerX) * 5;
+  const rotateX = ((centerY - y) / centerY) * 5;
+
+  posterFrame.style.transform =
+    `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+});
+
+posterExperience.addEventListener("mouseleave", () => {
+
+  posterFrame.style.transform =
+    "rotateX(0deg) rotateY(0deg)";
+
+});
+
+// ======================================
+// MOTION TOGGLE
+// ======================================
+
+let motionEnabled = true;
+
+soundBtn.textContent = "MOTION ON";
+soundBtn.setAttribute("aria-label", "Toggle motion effects");
+
+soundBtn.addEventListener("click", () => {
+
+  motionEnabled = !motionEnabled;
+
+  soundBtn.textContent =
+    motionEnabled ? "MOTION ON" : "MOTION OFF";
+
+  posterFrame.style.transition =
+    motionEnabled ? "transform .5s ease" : "none";
+
+  if (!motionEnabled) {
+    posterFrame.style.transform =
+      "rotateX(0deg) rotateY(0deg)";
+  }
+
+});
+
+// ======================================
+// PREVENT ACCIDENTAL PAGE JUMPS
+// ======================================
+
+document.querySelectorAll(".brand").forEach(link => {
+
+  link.addEventListener("click", event => {
+
+    event.preventDefault();
+    returnToPoster();
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+  });
+
+});
+
+console.log("TECHNORA 4.0 experience loaded!");
