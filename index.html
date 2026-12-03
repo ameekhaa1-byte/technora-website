@@ -1,151 +1,125 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050608">
-  <meta name="description" content="TECHNORA — National Level Tech Fest. Explore the future.">
-  <title>TECHNORA — Enter the Future</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050505">
+  <title>TECHNORA 4.0 | National Tech Fest</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="cursor-glow" aria-hidden="true"></div>
 
-  <header class="topbar">
-    <a class="brand" href="#home" aria-label="TECHNORA home">TECHNORA<span>®</span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-    <nav id="nav">
-      <a href="#about">ABOUT</a>
-      <a href="#explore">EXPLORE</a>
-      <a href="#schedule">SCHEDULE</a>
-      <a href="#register" class="nav-cta">GET ACCESS ↗</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-grid" aria-hidden="true"></div>
-      <div class="hero-copy">
-        <p class="kicker"><span class="live-dot"></span> NATIONAL LEVEL TECH FEST</p>
-        <h1>ENTER<br><span class="chrome-text">TECHNORA</span><sup>®</sup></h1>
-        <p class="hero-line">A NEW DIMENSION OF<br><span>IDEAS · INNOVATION · IMAGINATION</span></p>
-        <p class="hero-description">Step beyond the ordinary. Explore a world where technology meets creativity and the future is yours to shape.</p>
-        <a class="primary-button" href="#explore"><span>EXPLORE THE EXPERIENCE</span><b>↗</b></a>
-      </div>
-
-      <div class="orb-stage" aria-label="Interactive liquid chrome sculpture">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="chrome-object" id="chromeObject">
-          <div class="chrome-core"></div>
-          <div class="chrome-ribbon ribbon-a"></div>
-          <div class="chrome-ribbon ribbon-b"></div>
-          <div class="chrome-ribbon ribbon-c"></div>
-          <div class="chrome-shine"></div>
-        </div>
-        <div class="object-label label-top">FIG. 001 <span>— THE NEXT ERA</span></div>
-        <div class="object-label label-bottom">INTERACTIVE / 3D OBJECT</div>
-      </div>
-      <div class="hero-bottom"><span>SCROLL TO DISCOVER</span><span>01 / 04</span></div>
-      <div class="side-note">DESIGNED FOR THE CURIOUS</div>
-    </section>
-
-    <section class="intro-section" id="about">
-      <div class="section-index">01 — THE ORIGIN</div>
-      <div class="intro-layout">
-        <h2>NOT JUST<br>A <span class="outline-text">TECH FEST.</span></h2>
-        <div class="intro-copy">
-          <p class="mini-label">WELCOME TO TECHNORA</p>
-          <p>A space where curious minds meet bold ideas. Where creativity connects with technology, challenges become opportunities, and tomorrow begins with what you imagine today.</p>
-          <div class="stat-line"><span>THINK</span><i></i><span>CREATE</span><i></i><span>EVOLVE</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="explore-section" id="explore">
-      <div class="section-index">02 — CHOOSE YOUR DIMENSION</div>
-      <div class="section-heading">
-        <h2>SELECT YOUR<br><span class="outline-text">UNIVERSE.</span></h2>
-        <p>Choose an object. Enter its world.</p>
-      </div>
-      <div class="portal-grid">
-        <button class="portal-card portal-blue" data-world="technical" aria-label="Enter the technical events world">
-          <span class="portal-number">01 / TECH</span>
-          <span class="portal-art"><i></i><b></b><em></em></span>
-          <span class="portal-title">TECHNICAL</span>
-          <span class="portal-subtitle">LOGIC · CODE · BUILD</span>
-          <span class="portal-enter">ENTER OBJECT ↗</span>
-        </button>
-        <button class="portal-card portal-violet" data-world="creative" aria-label="Enter the creative events world">
-          <span class="portal-number">02 / CREATE</span>
-          <span class="portal-art"><i></i><b></b><em></em></span>
-          <span class="portal-title">CREATIVE</span>
-          <span class="portal-subtitle">DESIGN · ART · IDEAS</span>
-          <span class="portal-enter">ENTER OBJECT ↗</span>
-        </button>
-        <button class="portal-card portal-silver" data-world="gaming" aria-label="Enter the gaming events world">
-          <span class="portal-number">03 / PLAY</span>
-          <span class="portal-art"><i></i><b></b><em></em></span>
-          <span class="portal-title">GAMING</span>
-          <span class="portal-subtitle">STRATEGY · SPEED · SKILL</span>
-          <span class="portal-enter">ENTER OBJECT ↗</span>
-        </button>
-      </div>
-      <p class="hint-line"><span class="live-dot"></span> INTERACTION ENABLED — CLICK ANY OBJECT TO EXPLORE</p>
-    </section>
-
-    <section class="schedule-section" id="schedule">
-      <div class="section-index">03 — THE TIMELINE</div>
-      <div class="schedule-layout">
-        <h2>TIME TO<br><span class="outline-text">MAKE HISTORY.</span></h2>
-        <div class="timeline">
-          <div class="time-row"><time>09:00</time><div><b>OPENING CEREMONY</b><small>Welcome to the next dimension</small></div><span>01</span></div>
-          <div class="time-row"><time>10:00</time><div><b>EVENTS BEGIN</b><small>Let the challenges begin</small></div><span>02</span></div>
-          <div class="time-row"><time>13:00</time><div><b>WORKSHOPS</b><small>Learn, experiment and create</small></div><span>03</span></div>
-          <div class="time-row"><time>15:30</time><div><b>FINALE & CLOSING</b><small>Celebrate the experience</small></div><span>04</span></div>
-          <p class="sample-note">Sample timings — update these with the official programme before publishing.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="register-section" id="register">
-      <div class="register-orb" aria-hidden="true"></div>
-      <div class="section-index">04 — YOUR ENTRY POINT</div>
-      <p class="mini-label">THE NEXT CHAPTER STARTS HERE</p>
-      <h2>READY TO<br><span class="chrome-text">ENTER?</span></h2>
-      <p>Be part of the experience. Bring your curiosity. Leave your mark.</p>
-      <a class="primary-button" href="https://forms.google.com/" target="_blank" rel="noopener"><span>REGISTER NOW</span><b>↗</b></a>
-      <small class="sample-note">Replace the sample link with your official registration form.</small>
-    </section>
-  </main>
-
-  <footer>
-    <a class="brand" href="#home">TECHNORA<span>®</span></a>
-    <span>EXPLORE · INNOVATE · EVOLVE</span>
-    <small>© 2026 TECHNORA</small>
-  </footer>
-
-  <div class="world-transition" id="worldTransition" aria-hidden="true">
-    <div class="transition-ring"></div>
-    <p>ENTERING <span id="worldName">THE UNKNOWN</span></p>
+  <div class="intro-loader" id="loader">
+    <div class="loader-text">TECHNORA 4.0</div>
+    <div class="loader-line"></div>
+    <p>ENTER THE FUTURE</p>
   </div>
 
-  <section class="world-panel" id="worldPanel" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="worldTitle">
-    <button class="world-close" id="worldClose" aria-label="Close section">× <span>BACK TO TECHNORA</span></button>
-    <div class="world-panel-inner">
-      <p class="kicker"><span class="live-dot"></span> TECHNORA / EXPLORE MODE</p>
-      <p class="world-number" id="worldNumber">DIMENSION 01</p>
-      <h2 id="worldTitle">TECHNICAL</h2>
-      <p id="worldDescription">Challenge your logic. Build what's next.</p>
-      <div class="world-placeholder">OFFICIAL EVENT DETAILS<br><span>COMING INTO FOCUS</span></div>
-      <p class="world-footnote">Add your confirmed event names, rules and registration details here.</p>
-    </div>
-  </section>
+  <main class="universe">
+
+    <header class="topbar">
+      <a href="#" class="brand">T<span>.</span>4.0</a>
+      <span class="edition">NATIONAL TECH FEST</span>
+      <button class="sound-button" id="soundBtn">SOUND OFF</button>
+    </header>
+
+    <section class="poster-experience" id="home">
+
+      <div class="ambient ambient-one"></div>
+      <div class="ambient ambient-two"></div>
+
+      <div class="poster-frame" id="posterFrame">
+
+        <img
+          src="assets/poster.png.png"
+          alt="TECHNORA 4.0 Original Event Poster"
+          class="main-poster"
+        >
+
+        <div class="poster-shine"></div>
+
+        <!-- Interactive poster elements -->
+
+        <button class="hotspot title-hotspot"
+          data-section="about"
+          aria-label="Explore TECHNORA">
+          <span class="hotspot-label">EXPLORE TECHNORA ↗</span>
+        </button>
+
+        <button class="hotspot date-hotspot"
+          data-section="events"
+          aria-label="Discover events">
+          <span class="hotspot-label">DISCOVER EVENTS ↗</span>
+        </button>
+
+        <button class="hotspot face-hotspot"
+          data-section="experience"
+          aria-label="Explore the experience">
+          <span class="hotspot-label">ENTER THE EXPERIENCE ↗</span>
+        </button>
+
+        <button class="hotspot year-hotspot"
+          data-section="register"
+          aria-label="Registration information">
+          <span class="hotspot-label">JOIN THE FUTURE ↗</span>
+        </button>
+
+      </div>
+
+      <div class="side-note">
+        <span>SCROLL TO EXPLORE</span>
+        <div class="scroll-line"></div>
+      </div>
+
+      <div class="bottom-note">
+        <span>TECHNOLOGY</span>
+        <span>CREATIVITY</span>
+        <span>INNOVATION</span>
+      </div>
+
+    </section>
+
+    <!-- Interactive sections -->
+
+    <section class="portal" id="portal">
+
+      <button class="close-portal" id="closePortal">
+        ← BACK TO POSTER
+      </button>
+
+      <div class="portal-content">
+
+        <span class="portal-tag" id="portalTag">
+          TECHNORA 4.0
+        </span>
+
+        <h1 id="portalTitle">ENTER THE FUTURE</h1>
+
+        <div class="chrome-divider"></div>
+
+        <p id="portalDescription">
+          A world of technology, creativity and innovation.
+        </p>
+
+        <div class="portal-details" id="portalDetails"></div>
+
+      </div>
+
+      <div class="portal-glow"></div>
+
+    </section>
+
+    <footer>
+      <span>TECHNORA 4.0</span>
+      <span>ONE EVENT. INFINITE POSSIBILITIES.</span>
+      <span>© 2027</span>
+    </footer>
+
+  </main>
 
   <script src="script.js"></script>
+
 </body>
 </html>
