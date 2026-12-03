@@ -5,11 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#030407">
+  <meta name="description" content="TECHNORA 4.0 — Enter the future of technology, innovation and creativity.">
 
   <title>TECHNORA 4.0 — Enter The Future</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
@@ -26,46 +28,84 @@
 
 <body>
 
-  <!-- THE 3D UNIVERSE -->
+  <!-- 3D UNIVERSE BACKGROUND -->
   <canvas id="universe"></canvas>
 
-  
-<!-- INTRO SCREEN -->
-<div class="intro-screen" id="intro">
+  <!-- INTRO / POSTER EXPERIENCE -->
+  <main class="intro-screen" id="intro">
 
-  <div class="poster-frame">
+    <div class="intro-atmosphere" aria-hidden="true"></div>
 
-    <img
-      src="assets/technora-poster.png"
-      class="poster-image"
-      alt="TECHNORA 4.0 National Tech Fest"
-    >
+    <div class="poster-frame" id="posterFrame">
 
-    
+      <!-- ORIGINAL TECHNORA POSTER -->
+      <img
+        src="assets/technora-poster.png"
+        class="poster-image"
+        id="posterImage"
+        alt="TECHNORA 4.0 National Tech Fest"
+      >
 
-    <div class="poster-overlay">
+      <!-- CINEMATIC DEPTH LAYERS -->
+      <div class="poster-depth-layer" aria-hidden="true"></div>
 
-      <p class="poster-caption">
-        THE FUTURE IS YOURS TO EXPLORE
-      </p>
+      <div class="poster-light-sweep" aria-hidden="true"></div>
 
-      <button id="enterButton" class="enter-button">
-        <span>ENTER THE UNIVERSE</span>
-        <span>↗</span>
-      </button>
+      <div class="poster-particles" aria-hidden="true"></div>
+
+      <div class="poster-vignette" aria-hidden="true"></div>
+
+      <!-- ENTER EXPERIENCE -->
+      <div class="poster-overlay">
+
+        <p class="poster-caption">
+          THE FUTURE IS YOURS TO EXPLORE
+        </p>
+
+        <button
+          id="enterButton"
+          class="enter-button"
+          type="button"
+        >
+          <span>ENTER THE UNIVERSE</span>
+          <span class="enter-arrow">↗</span>
+        </button>
+
+      </div>
 
     </div>
 
-  </div>
+    <!-- INTRO CORNER DETAILS -->
+    <div class="intro-corner intro-corner-left" aria-hidden="true">
+      TECHNORA / 4.0
+    </div>
 
-</div>
+    <div class="intro-corner intro-corner-right" aria-hidden="true">
+      INNOVATION BEYOND LIMITS
+    </div>
 
+  </main>
 
   <!-- UNIVERSE HEADER -->
   <header class="universe-header">
-    <a href="#" class="mini-logo">T<span>/</span>4</a>
-    <span class="world-status">● UNIVERSE ONLINE</span>
-    <button id="homeButton" class="home-button">EXIT EXPLORATION ↗</button>
+
+    <a href="#" class="mini-logo" aria-label="TECHNORA home">
+      T<span>/</span>4
+    </a>
+
+    <span class="world-status">
+      <span class="status-dot">●</span>
+      UNIVERSE ONLINE
+    </span>
+
+    <button
+      id="homeButton"
+      class="home-button"
+      type="button"
+    >
+      EXIT EXPLORATION ↗
+    </button>
+
   </header>
 
   <!-- 3D OBJECT INFORMATION -->
@@ -74,38 +114,73 @@
   </div>
 
   <!-- CONTENT INSIDE THE 3D WORLD -->
-  <section class="inside-panel" id="insidePanel" aria-hidden="true">
+  <section
+    class="inside-panel"
+    id="insidePanel"
+    aria-hidden="true"
+  >
 
-    <button id="backButton" class="back-button">
+    <button
+      id="backButton"
+      class="back-button"
+      type="button"
+    >
       ← BACK TO UNIVERSE
     </button>
 
     <div class="panel-content">
-      <p class="panel-eyebrow" id="panelEyebrow">DISCOVER / 001</p>
-      <h2 id="panelTitle">WELCOME</h2>
+
+      <p class="panel-eyebrow" id="panelEyebrow">
+        DISCOVER / 001
+      </p>
+
+      <h2 id="panelTitle">
+        WELCOME
+      </h2>
+
       <p id="panelDescription">
         Discover the TECHNORA experience.
       </p>
+
       <div id="panelDetails"></div>
+
     </div>
 
   </section>
 
-  <!-- NAVIGATION -->
-  <div class="universe-navigation" id="universeNavigation">
+  <!-- BOTTOM NAVIGATION -->
+  <div
+    class="universe-navigation"
+    id="universeNavigation"
+  >
+
     <span>01</span>
+
     <span class="navigation-line"></span>
+
     <span>EXPLORE THE UNIVERSE</span>
+
   </div>
 
-  <div class="loading-screen" id="loadingScreen">
-    <div class="loading-logo">T/4</div>
+  <!-- LOADING SCREEN -->
+  <div
+    class="loading-screen"
+    id="loadingScreen"
+  >
+
+    <div class="loading-logo">
+      T/4
+    </div>
+
     <p>INITIALIZING UNIVERSE</p>
+
     <div class="loading-track">
       <span></span>
     </div>
+
   </div>
 
+  <!-- THREE.JS EXPERIENCE -->
   <script type="module" src="script.js"></script>
 
 </body>
