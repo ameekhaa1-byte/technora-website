@@ -11,7 +11,6 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
@@ -28,34 +27,27 @@
 
 <body>
 
-  <!-- 3D UNIVERSE BACKGROUND -->
   <canvas id="universe"></canvas>
 
-  <!-- INTRO / POSTER EXPERIENCE -->
   <main class="intro-screen" id="intro">
 
     <div class="intro-atmosphere" aria-hidden="true"></div>
 
     <div class="poster-frame" id="posterFrame">
 
-      <!-- ORIGINAL TECHNORA POSTER -->
       <img
-        src="assets/technora-poster.png"
+        src="./assets/technora-poster.png"
         class="poster-image"
         id="posterImage"
         alt="TECHNORA 4.0 National Tech Fest"
+        fetchpriority="high"
       >
 
-      <!-- CINEMATIC DEPTH LAYERS -->
       <div class="poster-depth-layer" aria-hidden="true"></div>
-
       <div class="poster-light-sweep" aria-hidden="true"></div>
-
       <div class="poster-particles" aria-hidden="true"></div>
-
       <div class="poster-vignette" aria-hidden="true"></div>
 
-      <!-- ENTER EXPERIENCE -->
       <div class="poster-overlay">
 
         <p class="poster-caption">
@@ -75,7 +67,6 @@
 
     </div>
 
-    <!-- INTRO CORNER DETAILS -->
     <div class="intro-corner intro-corner-left" aria-hidden="true">
       TECHNORA / 4.0
     </div>
@@ -86,7 +77,6 @@
 
   </main>
 
-  <!-- UNIVERSE HEADER -->
   <header class="universe-header">
 
     <a href="#" class="mini-logo" aria-label="TECHNORA home">
@@ -98,33 +88,23 @@
       UNIVERSE ONLINE
     </span>
 
-    <button
-      id="homeButton"
-      class="home-button"
-      type="button"
-    >
+    <button id="homeButton" class="home-button" type="button">
       EXIT EXPLORATION ↗
     </button>
 
   </header>
 
-  <!-- 3D OBJECT INFORMATION -->
   <div class="object-hint" id="objectHint">
     SELECT AN OBJECT TO EXPLORE
   </div>
 
-  <!-- CONTENT INSIDE THE 3D WORLD -->
   <section
     class="inside-panel"
     id="insidePanel"
     aria-hidden="true"
   >
 
-    <button
-      id="backButton"
-      class="back-button"
-      type="button"
-    >
+    <button id="backButton" class="back-button" type="button">
       ← BACK TO UNIVERSE
     </button>
 
@@ -134,9 +114,7 @@
         DISCOVER / 001
       </p>
 
-      <h2 id="panelTitle">
-        WELCOME
-      </h2>
+      <h2 id="panelTitle">WELCOME</h2>
 
       <p id="panelDescription">
         Discover the TECHNORA experience.
@@ -148,29 +126,15 @@
 
   </section>
 
-  <!-- BOTTOM NAVIGATION -->
-  <div
-    class="universe-navigation"
-    id="universeNavigation"
-  >
-
+  <div class="universe-navigation" id="universeNavigation">
     <span>01</span>
-
     <span class="navigation-line"></span>
-
     <span>EXPLORE THE UNIVERSE</span>
-
   </div>
 
-  <!-- LOADING SCREEN -->
-  <div
-    class="loading-screen"
-    id="loadingScreen"
-  >
+  <div class="loading-screen" id="loadingScreen">
 
-    <div class="loading-logo">
-      T/4
-    </div>
+    <div class="loading-logo">T/4</div>
 
     <p>INITIALIZING UNIVERSE</p>
 
@@ -180,8 +144,7 @@
 
   </div>
 
-  <!-- THREE.JS EXPERIENCE -->
-  <script type="module" src="script.js"></script>
+  <script type="module" src="./script.js"></script>
 
 </body>
 </html>
