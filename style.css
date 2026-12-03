@@ -856,3 +856,203 @@ footer p,
   opacity: 1;
 }
 
+/* ==================================
+   TECHNORA 4.0
+   INFINITE CINEMATIC EXPERIENCE
+================================== */
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+}
+
+body {
+  perspective: 1200px;
+}
+
+/* CONTINUOUS CINEMATIC SECTIONS */
+
+.hero,
+.about-section,
+.events-section,
+.experience-section,
+.register-section {
+  position: relative;
+  isolation: isolate;
+  scroll-snap-align: start;
+  overflow: hidden;
+}
+
+/* ATMOSPHERIC BACKGROUNDS */
+
+.about-section {
+  background:
+    radial-gradient(ellipse at 85% 30%, rgba(95,130,190,.13), transparent 40%),
+    #080a0f;
+}
+
+.events-section {
+  background:
+    radial-gradient(ellipse at 15% 70%, rgba(110,145,210,.12), transparent 45%),
+    #090c12;
+}
+
+.experience-section {
+  background:
+    radial-gradient(ellipse at center, rgba(130,165,225,.16), transparent 65%),
+    #07090e;
+}
+
+.register-section {
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(115,150,210,.16), transparent 60%),
+    #080a0f;
+}
+
+/* CINEMATIC SECTION LIGHT */
+
+.about-section::before,
+.events-section::before,
+.register-section::before {
+  content: "";
+  position: absolute;
+  width: 55vw;
+  height: 55vw;
+  border-radius: 50%;
+  border: 1px solid rgba(195,215,255,.07);
+  pointer-events: none;
+  z-index: -1;
+  animation: slow-orbit 30s linear infinite;
+}
+
+.about-section::before {
+  top: -25vw;
+  right: -20vw;
+}
+
+.events-section::before {
+  bottom: -30vw;
+  left: -20vw;
+}
+
+.register-section::before {
+  top: -35vw;
+  left: 20vw;
+}
+
+/* CHROME TITLE DEPTH */
+
+.chrome-title {
+  transform-style: preserve-3d;
+  text-shadow:
+    0 1px 0 #fff,
+    0 2px 0 #aab3c1,
+    0 3px 0 #697587,
+    0 4px 0 #e7edf5,
+    0 8px 12px rgba(0,0,0,.7),
+    0 18px 40px rgba(140,175,230,.25);
+}
+
+/* FLOATING METALLIC OBJECTS */
+
+.hero::after {
+  content: "✳";
+  position: absolute;
+  top: 25%;
+  right: 12%;
+  font-size: clamp(90px, 15vw, 200px);
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(210,225,255,.16);
+  animation: slow-orbit 25s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* EVENT CARD DEPTH */
+
+.event-card {
+  transform-style: preserve-3d;
+  backdrop-filter: blur(15px);
+}
+
+.event-card:hover .card-symbol {
+  transform: translateZ(35px) scale(1.1);
+  transition: .4s ease;
+}
+
+/* EXPERIENCE RING */
+
+.glowing-ring {
+  background: radial-gradient(
+    circle,
+    rgba(180,205,255,.09),
+    transparent 65%
+  );
+}
+
+/* FOOTER */
+
+footer {
+  position: relative;
+  overflow: hidden;
+}
+
+footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #dce8ff, transparent);
+  animation: footer-light 6s linear infinite;
+}
+
+/* ANIMATIONS */
+
+@keyframes slow-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes footer-light {
+  to { left: 100%; }
+}
+
+/* MOBILE EXPERIENCE */
+
+@media (max-width: 650px) {
+  html {
+    scroll-snap-type: y proximity;
+  }
+
+  .hero,
+  .about-section,
+  .events-section,
+  .experience-section,
+  .register-section {
+    scroll-snap-align: start;
+  }
+
+  .hero::after {
+    right: -20px;
+    top: 35%;
+    font-size: 100px;
+  }
+
+  .about-section::before,
+  .events-section::before,
+  .register-section::before {
+    width: 100vw;
+    height: 100vw;
+  }
+
+  .chrome-title {
+    text-shadow:
+      0 1px 0 #fff,
+      0 2px 0 #aab3c1,
+      0 3px 0 #697587,
+      0 7px 15px rgba(0,0,0,.7);
+  }
+}
+
