@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="TECHNORA 4.0 — Beyond boundaries. Beyond expectations.">
+  <title>TECHNORA 4.0 — Beyond Boundaries</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <div class="intro" id="intro">
+    <div class="intro-orbit" aria-hidden="true"></div>
+    <div class="intro-inner">
+      <div class="intro-meta"><span>TECHNORA / 4.0</span><span>SAFI INSTITUTE OF ADVANCED STUDY</span></div>
+      <p class="intro-kicker">A NATIONAL LEVEL TECH FEST</p>
+      <h1>BEYOND<br><span>THE ORDINARY.</span></h1>
+      <p class="intro-sub">Technology. Creativity. Possibility.</p>
+      <button class="enter-btn" id="enterButton">ENTER THE EXPERIENCE <span>↗</span></button>
+      <div class="intro-bottom"><span>EST. 2027</span><span>SCROLL LESS. EXPERIENCE MORE.</span></div>
+    </div>
+  </div>
+
+  <header class="header" id="header">
+    <a class="wordmark" href="#home" aria-label="Technora home">T<span>/</span>4</a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#home">HOME</a><a href="#experiences">EXPERIENCES</a><a href="#events">EVENTS</a><a href="#about">ABOUT</a>
+    </nav>
+    <a class="header-cta" href="#register">REGISTER <span>↗</span></a>
+    <button class="menu-btn" id="menuButton" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+  </header>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+    <a href="#home">HOME</a><a href="#experiences">EXPERIENCES</a><a href="#events">EVENTS</a><a href="#game">PLAY</a><a href="#schedule">SCHEDULE</a><a href="#about">ABOUT</a><a href="#register">REGISTER</a>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <canvas id="heroCanvas" aria-label="Animated liquid chrome sculpture"></canvas>
+      <div class="hero-vignette"></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> THE FUTURE IS NOT A PLACE. IT'S AN EXPERIENCE.</p>
+        <h1>TECHNORA<br><span>4.0</span></h1>
+        <p class="hero-lede">Beyond boundaries. Beyond expectations.<br>Step into a world shaped by imagination.</p>
+        <div class="hero-actions"><a class="pill-btn" href="#experiences">EXPLORE THE EXPERIENCE <b>↘</b></a><a class="quiet-link" href="#events">DISCOVER EVENTS <span>↓</span></a></div>
+      </div>
+      <div class="hero-index"><span>01</span><span class="index-line"></span><span>THE NEXT DIMENSION</span></div>
+      <div class="hero-side">DEPT. OF COMPUTER SCIENCE & AI<br>DEPT. OF COMPUTER APPLICATIONS</div>
+      <div class="hero-scroll">SCROLL TO EXPLORE <span>↓</span></div>
+    </section>
+
+    <section class="ticker" aria-label="Event theme"><div class="ticker-track"><span>THINK BIG</span><b>✳</b><span>INNOVATE BEYOND</span><b>✳</b><span>EXPERIENCE MORE</span><b>✳</b><span>THINK BIG</span><b>✳</b><span>INNOVATE BEYOND</span><b>✳</b></div></section>
+
+    <section class="section experiences" id="experiences">
+      <div class="section-top reveal"><p class="eyebrow">01 / STEP INSIDE</p><p class="section-note">A universe of ideas, waiting to be explored.</p></div>
+      <div class="section-title-row reveal"><h2>FIND YOUR<br><em>DIMENSION.</em></h2><p>Pick a direction. Follow your curiosity.<br>There's more than one way to experience TECHNORA.</p></div>
+      <div class="experience-grid">
+        <a class="experience-card card-large reveal" href="#events"><span class="card-count">01 / COMPETE</span><div class="card-art art-orbit"><span></span></div><div class="card-bottom"><div><h3>THE ARENA</h3><p>Challenge your skills. Make your mark.</p></div><b>↗</b></div></a>
+        <a class="experience-card reveal" href="#game"><span class="card-count">02 / PLAY</span><div class="card-art art-prism"><span></span></div><div class="card-bottom"><div><h3>PLAYGROUND</h3><p>A little challenge for curious minds.</p></div><b>↗</b></div></a>
+        <a class="experience-card reveal" href="#schedule"><span class="card-count">03 / DISCOVER</span><div class="card-art art-wave"><span></span></div><div class="card-bottom"><div><h3>THE LINE-UP</h3><p>Find your moment. Plan your day.</p></div><b>↗</b></div></a>
+      </div>
+    </section>
+
+    <section class="events-section section" id="events">
+      <div class="section-top reveal"><p class="eyebrow">02 / THE LINE-UP</p><p class="section-note">Ideas become experiences here.</p></div>
+      <div class="section-title-row reveal"><h2>MADE TO<br><em>CHALLENGE.</em></h2><p>From focused technical challenges to pure fun —<br>find the event that feels like yours.</p></div>
+      <div class="event-list">
+        <article class="event-row reveal"><span class="event-no">01</span><div><h3>HACKATHON — 24 HOURS</h3><p>Solve real-world challenges with your coding skills.</p></div><span class="event-type">TECHNICAL</span><span class="event-arrow">↗</span></article>
+        <article class="event-row reveal"><span class="event-no">02</span><div><h3>PAPER PRESENTATION</h3><p>Showcase your research, concepts and ideas.</p></div><span class="event-type">TECHNICAL</span><span class="event-arrow">↗</span></article>
+        <article class="event-row reveal"><span class="event-no">03</span><div><h3>VR HORROR ROOM</h3><p>Enter an immersive world that tests your nerve.</p></div><span class="event-type">EXPERIENCE</span><span class="event-arrow">↗</span></article>
+        <article class="event-row reveal"><span class="event-no">04</span><div><h3>ESCAPE ROOM</h3><p>Decode clues and find your way out.</p></div><span class="event-type">EXPERIENCE</span><span class="event-arrow">↗</span></article>
+        <article class="event-row reveal"><span class="event-no">05</span><div><h3>GAME CENTER</h3><p>Level up, challenge your rivals and play for glory.</p></div><span class="event-type">GAMING</span><span class="event-arrow">↗</span></article>
+        <article class="event-row reveal"><span class="event-no">06</span><div><h3>QUIZ & TREASURE HUNT</h3><p>Think fast, solve clues and uncover the unexpected.</p></div><span class="event-type">OPEN TO ALL</span><span class="event-arrow">↗</span></article>
+      </div>
+      <p class="small-disclaimer reveal">EVENT LISTINGS AND DESCRIPTIONS CAN BE UPDATED WHEN THE FINAL PROGRAMME IS CONFIRMED.</p>
+    </section>
+
+    <section class="game-section section" id="game">
+      <div class="game-copy reveal"><p class="eyebrow">03 / TAKE A BREAK</p><h2>CAN YOU<br><em>CATCH THE GLOW?</em></h2><p>A tiny test of timing. Tap the glowing orb as it appears. How many can you catch in 15 seconds?</p><div class="game-stats"><div><small>SCORE</small><strong id="gameScore">00</strong></div><div><small>TIME LEFT</small><strong id="gameTime">15</strong></div><div><small>BEST THIS VISIT</small><strong id="gameBest">00</strong></div></div><button class="pill-btn" id="startGame">START THE MINI GAME <b>↗</b></button><p class="game-message" id="gameMessage" aria-live="polite">Ready when you are.</p></div>
+      <div class="game-board reveal" id="gameBoard"><div class="game-board-label">TECHNORA / REACTION TEST</div><button class="glow-target" id="glowTarget" aria-label="Catch the glowing orb" disabled><span></span></button><div class="game-board-hint" id="gameHint">PRESS START TO PLAY</div></div>
+    </section>
+
+    <section class="schedule-section section" id="schedule">
+      <div class="section-top reveal"><p class="eyebrow">04 / SAVE THE DATE</p><p class="section-note">Your next chapter starts here.</p></div>
+      <div class="schedule-panel reveal"><div><p class="eyebrow">TECHNORA 4.0</p><h2>ONE DAY.<br><em>INFINITE IDEAS.</em></h2><p class="schedule-copy">Official date, venue and event timings will be published here once confirmed.</p></div><div class="date-stamp"><span>JAN</span><strong>13</strong><span>2027</span></div></div>
+    </section>
+
+    <section class="about-section section" id="about">
+      <div class="about-art reveal"><div class="chrome-disc"></div><span class="about-art-label">BEYOND / 004</span></div>
+      <div class="about-copy reveal"><p class="eyebrow">05 / THE IDEA</p><h2>NOT JUST A<br>TECH FEST.<br><em>A MINDSET.</em></h2><p>TECHNORA 4.0 brings together technology, creativity and curious minds. A space to experiment, collaborate, compete and imagine what comes next.</p><p class="about-signoff">THINK BIG. INNOVATE BEYOND.</p></div>
+    </section>
+
+    <section class="register-section section" id="register">
+      <div class="register-head reveal"><p class="eyebrow">06 / YOUR ENTRY POINT</p><h2>BE PART OF<br><em>THE EXPERIENCE.</em></h2><p>Start your TECHNORA journey. Registration details can be connected to a database when your backend is ready.</p></div>
+      <form class="registration-form reveal" id="registrationForm">
+        <div class="form-heading"><span>REGISTRATION / 001</span><span class="form-status"><i></i> FRONT-END PREVIEW</span></div>
+        <div class="form-grid">
+          <label>FULL NAME<input name="fullName" type="text" placeholder="Your name" autocomplete="name" required maxlength="80"></label>
+          <label>EMAIL ADDRESS<input name="email" type="email" placeholder="you@example.com" autocomplete="email" required maxlength="120"></label>
+          <label>COLLEGE / INSTITUTION<input name="college" type="text" placeholder="Your institution" required maxlength="120"></label>
+          <label>PHONE NUMBER <span class="optional">(OPTIONAL)</span><input name="phone" type="tel" inputmode="tel" placeholder="Your contact number" autocomplete="tel" maxlength="20"></label>
+          <label>YEAR OF STUDY<select name="studyYear" required><option value="">Select your year</option><option>First year</option><option>Second year</option><option>Third year</option><option>Final year</option><option>Other</option></select></label>
+          <label>INTEREST<select name="interest" required><option value="">Choose an area</option><option>Technical events</option><option>Non-technical events</option><option>Workshops</option><option>Gaming</option><option>Just exploring</option></select></label>
+        </div>
+        <label class="consent"><input type="checkbox" name="consent" required><span>I confirm that the details above are correct and may be used for TECHNORA registration when the official registration system is connected.</span></label>
+        <button class="submit-btn" type="submit">PREVIEW REGISTRATION <span>↗</span></button>
+        <p class="form-note" id="formNote" aria-live="polite">Demo form only — nothing is sent or stored yet. Database connection will be added later.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="wordmark" href="#home">T<span>/</span>4</a><p>TECHNORA 4.0 — BEYOND BOUNDARIES.</p><a href="#home">BACK TO TOP ↑</a>
+  </footer>
+  <nav class="mobile-dock" aria-label="Quick navigation"><a href="#home">⌂<small>HOME</small></a><a href="#events">◈<small>EVENTS</small></a><a href="#game">✳<small>PLAY</small></a><a href="#register">↗<small>JOIN</small></a></nav>
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
