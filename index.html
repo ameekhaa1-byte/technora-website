@@ -2,111 +2,189 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#03060b">
-  <meta name="description" content="TECHNORA 4.0 — Explore. Innovate. Evolve. SAFI Institute of Advanced Study, Vazhayoor, Malappuram, Kerala.">
-  <title>TECHNORA 4.0 — Enter the Future</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="TECHNORA 4.0 — National Technology Fest 2027">
+  <title>TECHNORA 4.0 | Enter the World</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
-  <script type="importmap">
-    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js"}}
-  </script>
 </head>
-<body class="intro-active">
-  <div id="loading" class="loading-screen">
-    <div class="loading-logo">T<span>4</span></div>
-    <div class="loading-track"><i></i></div>
-    <p>PREPARING YOUR ARRIVAL</p>
+
+<body>
+
+  <div id="loading-screen">
+    <div class="loader-logo">TECHNORA <span>4.0</span></div>
+    <div class="loader-line"><span></span></div>
+    <p>INITIALIZING THE WORLD...</p>
   </div>
 
-  <div id="world-canvas" aria-hidden="true"></div>
-  <div class="screen-vignette"></div>
-  <div class="film-grain"></div>
+  <header class="navigation">
+    <a href="#home" class="logo">TECHNORA <span>4.0</span></a>
 
-  <div class="hud hud-top">
-    <a href="#home" class="mini-brand"><span>T<span>4</span></span><b>TECHNORA</b></a>
-    <div class="hud-location">VAZHAYOOR <i></i> MALAPPURAM <i></i> KERALA</div>
-    <button id="skipIntro" class="skip-button" type="button">SKIP INTRO <span>↗</span></button>
-  </div>
+    <nav id="main-navigation">
+      <a href="#home">HOME</a>
+      <a href="#world">WORLD</a>
+      <a href="#missions">MISSIONS</a>
+      <a href="#about">ABOUT</a>
+    </nav>
+
+    <button id="menu-toggle" aria-label="Toggle navigation">☰</button>
+  </header>
 
   <main>
-    <section class="cinematic" id="home" aria-label="TECHNORA 4.0 cinematic introduction">
-      <div class="intro-copy" id="introCopy">
-        <p class="pre-title">A NEW WORLD IS WAITING</p>
-        <h1 class="main-title"><span>TECHNORA</span><b>4.0</b></h1>
-        <div class="title-divider"><i></i><span>EXPLORE. INNOVATE. EVOLVE.</span><i></i></div>
-        <p class="host-line">SAFI INSTITUTE OF ADVANCED STUDY</p>
-        <p class="place-line">VAZHAYOOR · MALAPPURAM · KERALA</p>
+
+    <!-- CINEMATIC INTRODUCTION -->
+
+    <section class="hero" id="home">
+
+      <div class="hero-background"></div>
+      <div class="city-scene" id="city-scene"></div>
+
+      <div class="hero-content">
+
+        <p class="hero-label">
+          NATIONAL TECHNOLOGY FEST · 2027
+        </p>
+
+        <h1>
+          ENTER THE<br>
+          <span>TECHNORA</span><br>
+          WORLD<span class="green-dot">.</span>
+        </h1>
+
+        <p class="tagline">
+          THINK BIG. INNOVATE BEYOND.
+        </p>
+
+        <p class="event-date">
+          13 JANUARY 2027
+          <span> | </span>
+          SAFI INSTITUTE OF ADVANCED STUDY
+        </p>
+
+        <button id="enter-world">
+          ENTER THE WORLD <span>↗</span>
+        </button>
+
       </div>
 
-      <div class="arrival-copy" id="arrivalCopy">
-        <span class="arrival-overline">THE FUTURE IS NOT A DISTANT PLACE</span>
-        <h2>IT'S A WORLD<br><em>WE CREATE.</em></h2>
+      <div class="hero-footer">
+        <span>OPEN WORLD EXPERIENCE</span>
+        <span>SCROLL TO EXPLORE ↓</span>
       </div>
 
-      <div class="cinematic-bottom">
-        <div class="scene-caption"><span class="caption-dot"></span><span id="sceneCaption">A NEW WORLD OF TECHNOLOGY AWAITS</span></div>
-        <div class="scene-progress"><i id="progressBar"></i></div>
-        <div class="sound-control">
-          <span class="sound-bars"><i></i><i></i><i></i></span>
-          <span id="soundLabel">SOUND OFF</span>
-          <button id="soundToggle" aria-label="Toggle sound" type="button"></button>
+    </section>
+
+
+    <!-- INTRODUCTION TO THE WORLD -->
+
+    <section class="world-section" id="world">
+
+      <p class="section-label">01 — DISCOVER THE WORLD</p>
+
+      <h2>
+        NOT JUST A FEST.<br>
+        <span>AN EXPERIENCE.</span>
+      </h2>
+
+      <p class="section-description">
+        Step into a world where technology meets imagination.
+        Explore challenges, discover ideas and experience
+        a celebration of innovation.
+      </p>
+
+      <div class="world-stats">
+        <div>
+          <strong>12</strong>
+          <span>EVENTS</span>
+        </div>
+
+        <div>
+          <strong>24H</strong>
+          <span>HACKATHON</span>
+        </div>
+
+        <div>
+          <strong>2027</strong>
+          <span>THE NEXT CHAPTER</span>
         </div>
       </div>
 
-      <button id="enterWorld" class="enter-world" type="button">
-        <span class="enter-small">YOUR NEXT LEVEL STARTS HERE</span>
-        <span class="enter-main">ENTER THE WORLD <b>↗</b></span>
-      </button>
-      <div class="cinematic-hint">SCROLL TO DISCOVER <span>↓</span></div>
     </section>
 
-    <section class="world-section" id="world">
-      <div class="world-heading">
-        <div class="world-kicker"><i></i> WELCOME TO THE NEXT LEVEL</div>
-        <h2>CHOOSE YOUR<br><em>FRONTIER.</em></h2>
-        <p>Explore the TECHNORA universe. Select a gateway to discover what's waiting inside.</p>
-      </div>
-      <div class="portal-grid">
-        <a class="portal portal-events" href="#events"><span class="portal-index">01 / DISCOVER</span><div class="portal-symbol">✳</div><h3>EVENTS</h3><p>Challenges, competitions and new possibilities.</p><b>OPEN GATEWAY ↗</b></a>
-        <a class="portal portal-about" href="#about"><span class="portal-index">02 / THE VISION</span><div class="portal-symbol">⌁</div><h3>ABOUT</h3><p>Meet the vision behind TECHNORA 4.0.</p><b>OPEN GATEWAY ↗</b></a>
-        <a class="portal portal-schedule" href="#schedule"><span class="portal-index">03 / THE PLAN</span><div class="portal-symbol">◷</div><h3>SCHEDULE</h3><p>Follow the festival flow and key moments.</p><b>OPEN GATEWAY ↗</b></a>
-        <a class="portal portal-register" href="#register"><span class="portal-index">04 / YOUR MOVE</span><div class="portal-symbol">↗</div><h3>REGISTER</h3><p>Get ready to be part of the experience.</p><b>OPEN GATEWAY ↗</b></a>
-      </div>
-      <div class="world-footer"><span>TECHNORA 4.0</span><span>SAFI INSTITUTE OF ADVANCED STUDY · KERALA</span><button id="replayIntro" type="button">↺ REPLAY INTRO</button></div>
+
+    <!-- EVENT MISSIONS -->
+
+    <section class="missions-section" id="missions">
+
+      <p class="section-label">02 — SELECT YOUR MISSION</p>
+
+      <h2>THE <span>MISSIONS</span></h2>
+
+      <p class="section-description">
+        Twelve experiences. One unforgettable world.
+      </p>
+
+      <div id="event-container"></div>
+
     </section>
 
-    <section class="info-section" id="events">
-      <div class="section-tag">01 / THE CHALLENGES</div>
-      <div class="info-layout"><h2>ENTER THE<br><em>ARENA.</em></h2><div><p class="info-lead">A place for curious minds, bold ideas and skills in action.</p><p>Explore technical challenges, creative showcases and experiences designed to bring people together. Replace these sample categories with the confirmed official event list before publishing.</p></div></div>
-      <div class="info-cards"><article><small>01 — THINK</small><h3>INNOVATION<br>CHALLENGES</h3><p>Turn original ideas into possibilities.</p></article><article><small>02 — BUILD</small><h3>TECHNICAL<br>EVENTS</h3><p>Test your skills. Push your limits.</p></article><article><small>03 — PLAY</small><h3>GAMES &<br>EXPERIENCES</h3><p>Bring your energy. Own the moment.</p></article></div>
+
+    <!-- ABOUT -->
+
+    <section class="about-section" id="about">
+
+      <p class="section-label">03 — THE ORGANISERS</p>
+
+      <h2>
+        WHERE IDEAS<br>
+        <span>COME ALIVE.</span>
+      </h2>
+
+      <p>
+        Presented by SAFI Institute of Advanced Study (Autonomous).
+      </p>
+
+      <p>
+        Department of Computer Science and Artificial Intelligence
+        <br>
+        Department of Computer Applications
+      </p>
+
     </section>
 
-    <section class="info-section alternate" id="about">
-      <div class="section-tag">02 / THE VISION</div>
-      <div class="info-layout"><h2>DON'T JUST<br><em>IMAGINE</em><br>THE FUTURE.</h2><div><p class="info-lead">Build it. Explore it. Be part of it.</p><p>TECHNORA 4.0 is a technology fest hosted by SAFI Institute of Advanced Study, Vazhayoor, Malappuram, Kerala — bringing together learning, creativity, collaboration and innovation.</p></div></div>
+
+    <!-- EVENT DETAILS -->
+
+    <section class="details-section">
+
+      <p class="section-label">04 — SAVE YOUR DATE</p>
+
+      <h2>13 JAN <span>2027</span></h2>
+
+      <p>THINK BIG. INNOVATE BEYOND.</p>
+
+      <p class="details-note">
+        Registration and detailed event schedules will be announced
+        by the organisers.
+      </p>
+
     </section>
 
-    <section class="info-section" id="schedule">
-      <div class="section-tag">03 / FESTIVAL FLOW</div>
-      <div class="info-layout"><h2>THE DAY<br><em>UNFOLDS.</em></h2><div><p class="info-lead">Your guide to the experience.</p><p>Official event dates, timings and venue details should be inserted here when confirmed by the organizers.</p></div></div>
-      <div class="schedule-list"><div><span>01</span><b>THE GATEWAY</b><small>Welcome and inauguration</small></div><div><span>02</span><b>IDEAS IN MOTION</b><small>Technical events and challenges</small></div><div><span>03</span><b>THE SHOWDOWN</b><small>Competitions and experiences</small></div><div><span>04</span><b>NEXT LEVEL</b><small>Awards and closing ceremony</small></div></div>
-    </section>
-
-    <section class="register-section" id="register">
-      <div class="section-tag">04 / YOUR MOVE</div>
-      <p class="world-kicker">YOUR NEXT CHAPTER STARTS HERE</p>
-      <h2>READY TO<br><em>EVOLVE?</em></h2>
-      <p>Step into TECHNORA 4.0. Be part of the ideas, the energy and the future.</p>
-      <!-- Replace # with the official registration form URL. -->
-      <a id="registrationLink" href="#" class="register-button">REGISTRATION OPENING SOON <span>↗</span></a>
-      <small id="registrationNote">Official registration link will be published here.</small>
-    </section>
   </main>
 
-  <footer><a href="#home" class="footer-logo">TECHNORA<span>4.0</span></a><p>SAFI INSTITUTE OF ADVANCED STUDY<br>VAZHAYOOR · MALAPPURAM · KERALA</p><a href="#home">BACK TO TOP ↑</a><small>© 2026 TECHNORA 4.0 · EXPLORE. INNOVATE. EVOLVE.</small></footer>
-  <script type="module" src="script.js"></script>
+
+  <footer>
+    <span>TECHNORA 4.0 · 2027</span>
+    <span>BUILT FOR THE BOLD.</span>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r160/three.min.js"></script>
+  <script src="script.js"></script>
+
 </body>
 </html>
