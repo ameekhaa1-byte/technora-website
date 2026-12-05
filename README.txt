@@ -1,20 +1,21 @@
-TECHNORA 4.0 — IMMERSIVE WEBSITE STARTER
+TECHNORA 4.0 — immersive rebuild
 
-FILES
+Files:
 - index.html
 - style.css
 - script.js
+- assets/ (put your existing technora-logo.png here if you want to add a logo later)
 
-INSTALL
-1. Replace the current index.html, style.css and script.js in your GitHub repository with these files.
-2. Keep the three files in the same folder (usually the repository root).
-3. Commit the changes and open the GitHub Pages URL.
-4. Internet access is required for Google Fonts and the Three.js CDN imports.
+How to publish using GitHub on Android:
+1. Open your technora-website repository.
+2. Replace index.html with this index.html.
+3. Replace style.css with this style.css.
+4. Replace script.js with this script.js.
+5. Commit changes and wait for GitHub Pages to redeploy.
 
-IMPORTANT
-- This version uses a black / liquid-chrome visual direction based on your supplied references.
-- The registration form is a front-end preview only. It validates fields in the browser but does NOT send, save or store personal information.
-- Later, connect the form submit handler to a secure backend/API and database. Do not put database passwords or secret keys in front-end JavaScript.
-- Replace event names, date, venue and contact details with the final approved information before publishing.
-- Three.js may not render on some older devices; the rest of the site still has a CSS fallback.
-- The hero uses generated Three.js geometry, so no extra 3D image asset is required.
+Important:
+- This is a fresh front-end rebuild. The four dimension labels are illustrative placeholders; replace them with the actual confirmed event names.
+- The schedule intentionally says Coming Soon because confirmed dates/times were not supplied.
+- The contact button uses a placeholder email address; replace it with the official organiser email.
+- The registration system is not connected to a database. Do not advertise it as a working registration form until a backend/form service is connected.
+- Three.js loads from jsDelivr, so the 3D background needs an internet connection.
