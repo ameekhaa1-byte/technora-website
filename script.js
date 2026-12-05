@@ -1,372 +1,540 @@
-import * as THREE from "three";
+/* ==========================================
+   TECHNORA 4.0 — INTERACTIVE WORLD ENGINE
+========================================== */
 
-const host = document.querySelector("#world-canvas");
-const loading = document.querySelector("#loading");
-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let scene, camera, renderer, car, city, roadMarks, particles;
-let raf = 0, startTime = 0, introSkipped = false, entered = false;
-let audioCtx = null, masterGain = null, engineOsc = null, engineGain = null, soundEnabled = false;
-const $ = id => document.getElementById(id);
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const smooth = t => t * t * (3 - 2 * t);
+// 1. LOADING SCREEN
 
-function mat(color, metalness = .4, roughness = .35, emissive = 0x000000, emissiveIntensity = 0) {
-  return new THREE.MeshStandardMaterial({ color, metalness, roughness, emissive, emissiveIntensity });
-}
+window.addEventListener("load", () => {
+  const loader = document.getElementById("loading-screen");
 
-function createCar() {
-  const root = new THREE.Group();
-  const paint = new THREE.MeshPhysicalMaterial({ color: 0x101d2a, metalness: .92, roughness: .19, clearcoat: 1, clearcoatRoughness: .12 });
-  const darkGlass = new THREE.MeshPhysicalMaterial({ color: 0x06111b, metalness: .7, roughness: .12, transparent: true, opacity: .9, clearcoat: 1 });
-  const rubber = mat(0x05070a, .05, .92);
-  const chrome = mat(0x8da7b8, .92, .2);
-  const headMat = new THREE.MeshBasicMaterial({ color: 0xb8f5ff });
-  const tailMat = new THREE.MeshBasicMaterial({ color: 0xff234e });
-  const add = (geometry, material, x, y, z, parent = root) => {
-    const mesh = new THREE.Mesh(geometry, material);
-    mesh.position.set(x, y, z);
-    parent.add(mesh);
-    return mesh;
-  };
-
-  // Low, wide sculpted body assembled from overlapping forms.
-  add(new THREE.BoxGeometry(4.25, .48, 1.92), paint, 0, .62, 0);
-  add(new THREE.BoxGeometry(3.45, .2, 1.86), paint, .05, .88, 0);
-  add(new THREE.BoxGeometry(1.65, .22, 1.9), paint, 1.28, .73, 0);
-  add(new THREE.BoxGeometry(1.25, .18, 1.86), paint, -1.45, .75, 0);
-  const cabin = add(new THREE.BoxGeometry(2.12, .68, 1.48), darkGlass, -.2, 1.16, 0);
-  cabin.scale.set(1, 1, 1);
-  add(new THREE.BoxGeometry(1.38, .1, 1.53), paint, -.2, 1.55, 0);
-  // Front splitter and rear diffuser.
-  add(new THREE.BoxGeometry(.42, .09, 2.02), mat(0x05090e, .6, .28), 2.12, .37, 0);
-  add(new THREE.BoxGeometry(.35, .12, 1.92), mat(0x05090e, .6, .28), -2.12, .38, 0);
-  // Headlights and rear light strips.
-  add(new THREE.BoxGeometry(.08, .12, .58), headMat, 2.14, .65, -.57);
-  add(new THREE.BoxGeometry(.08, .12, .58), headMat, 2.14, .65, .57);
-  add(new THREE.BoxGeometry(.07, .1, .55), tailMat, -2.14, .67, -.58);
-  add(new THREE.BoxGeometry(.07, .1, .55), tailMat, -2.14, .67, .58);
-  // Wheels, rims and hubs.
-  const wheels = [];
-  for (const x of [-1.35, 1.35]) for (const z of [-.99, .99]) {
-    const wheel = add(new THREE.CylinderGeometry(.43, .43, .24, 32), rubber, x, .4, z);
-    wheel.rotation.x = Math.PI / 2;
-    wheels.push(wheel);
-    const rim = add(new THREE.CylinderGeometry(.25, .25, .255, 24), chrome, x, .4, z);
-    rim.rotation.x = Math.PI / 2;
-    const hub = add(new THREE.CylinderGeometry(.09, .09, .265, 16), mat(0x111820, .8, .2), x, .4, z);
-    hub.rotation.x = Math.PI / 2;
+  if (loader) {
+    setTimeout(() => {
+      loader.classList.add("hide");
+    }, 1200);
   }
-  root.userData.wheels = wheels;
+});
 
-  // Headlight beams are real scene lights, with matching luminous lenses.
-  const beamLeft = new THREE.SpotLight(0x9deeff, 0, 65, Math.PI / 8, .55, 1.2);
-  beamLeft.position.set(2.15, .68, -.58);
-  beamLeft.target.position.set(3, -.4, -42);
-  root.add(beamLeft, beamLeft.target);
-  const beamRight = beamLeft.clone();
-  beamRight.position.z = .58;
-  beamRight.target.position.z = -42;
-  root.add(beamRight, beamRight.target);
-  root.userData.beams = [beamLeft, beamRight];
-  root.scale.setScalar(.82);
-  return root;
+
+// 2. MOBILE NAVIGATION
+
+const menuButton = document.getElementById("menu-toggle");
+const navigation = document.getElementById("main-navigation");
+
+if (menuButton && navigation) {
+  menuButton.addEventListener("click", () => {
+    navigation.classList.toggle("open");
+  });
+
+  navigation.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      navigation.classList.remove("open");
+    });
+  });
 }
+
+
+// 3. ENTER THE WORLD BUTTON
+
+const enterButton = document.getElementById("enter-world");
+
+if (enterButton) {
+  enterButton.addEventListener("click", () => {
+    document.getElementById("world").scrollIntoView({
+      behavior: "smooth"
+    });
+  });
+}
+
+
+// 4. TECHNORA EVENT MISSIONS
+
+const events = [
+  {
+    number: "01",
+    name: "VR HORROR ROOM",
+    description: "Enter the unknown. Experience fear."
+  },
+  {
+    number: "02",
+    name: "24-HOUR HACKATHON",
+    description: "Build something extraordinary."
+  },
+  {
+    number: "03",
+    name: "GAME CENTER",
+    description: "Enter the arena. Play to win."
+  },
+  {
+    number: "04",
+    name: "PAPER PRESENTATION",
+    description: "Present ideas that inspire change."
+  },
+  {
+    number: "05",
+    name: "EXHIBITION",
+    description: "Discover innovation and creativity."
+  },
+  {
+    number: "06",
+    name: "ESCAPE ROOM",
+    description: "Solve clues. Beat the clock."
+  },
+  {
+    number: "07",
+    name: "TREASURE HUNT",
+    description: "Follow the clues. Find the treasure."
+  },
+  {
+    number: "08",
+    name: "REEL MAKING",
+    description: "Create. Capture. Tell your story."
+  },
+  {
+    number: "09",
+    name: "QUIZ",
+    description: "Challenge your knowledge."
+  },
+  {
+    number: "10",
+    name: "FIFA TOURNAMENT",
+    description: "Show your football skills."
+  },
+  {
+    number: "11",
+    name: "E-FOOTBALL",
+    description: "Compete for digital glory."
+  },
+  {
+    number: "12",
+    name: "PUBG TOURNAMENT",
+    description: "Squad up. Enter the battle."
+  }
+];
+
+const eventContainer = document.getElementById("event-container");
+
+if (eventContainer) {
+  eventContainer.innerHTML = events.map(event => `
+    <article class="mission-card">
+      <span class="number">MISSION // ${event.number}</span>
+      <h3>${event.name}</h3>
+      <p>${event.description}</p>
+    </article>
+  `).join("");
+}
+
+
+// 5. SCROLL REVEAL ANIMATIONS
+
+const revealElements = document.querySelectorAll(
+  ".mission-card, .world-stats, .about-section, .details-section"
+);
+
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12
+  });
+
+  revealElements.forEach(element => {
+    element.classList.add("reveal");
+    revealObserver.observe(element);
+  });
+}
+
+
+// 6. THREE.JS CITY ENVIRONMENT
 
 function createCity() {
-  const group = new THREE.Group();
-  const windowMaterial = new THREE.MeshBasicMaterial({ color: 0x70cce9, transparent: true, opacity: .55 });
-  for (let i = 0; i < 76; i++) {
-    const side = i % 2 ? 1 : -1;
-    const row = Math.floor(i / 2);
-    const width = 3.5 + Math.random() * 5.5;
-    const depth = 3 + Math.random() * 5;
-    const height = 6 + Math.random() * 24;
-    const x = side * (9 + Math.random() * 13);
-    const z = -row * 5.4 - 8;
-    const building = new THREE.Mesh(
-      new THREE.BoxGeometry(width, height, depth),
-      mat(i % 5 === 0 ? 0x142d3b : 0x091724, .78, .4, 0x082235, .45)
-    );
-    building.position.set(x, height / 2 - 1.2, z);
-    group.add(building);
 
-    // A handful of vertical illuminated facade strips.
-    if (i % 3 === 0) {
-      const strip = new THREE.Mesh(new THREE.BoxGeometry(.055, height * .82, .04), new THREE.MeshBasicMaterial({ color: 0x5dc8e9, transparent: true, opacity: .6 }));
-      strip.position.set(x + width * .22, height * .41 - 1.2, z - depth / 2 - .03);
-      group.add(strip);
-    }
-    // Sparse lit windows on the face towards the camera.
-    const rows = Math.min(10, Math.floor(height / 2.2));
-    const cols = Math.min(4, Math.floor(width / 1.15));
-    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-      if (Math.random() > .56) continue;
-      const win = new THREE.Mesh(new THREE.PlaneGeometry(.22, .42), windowMaterial);
-      win.position.set(x - width / 2 + .6 + c * 1.1, .2 + r * 1.9, z - depth / 2 - .025);
-      group.add(win);
-    }
-  }
-  return group;
-}
+  const cityHost = document.getElementById("city-scene");
 
-function initScene() {
-  try {
-    scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x030811);
-    scene.fog = new THREE.FogExp2(0x071421, .014);
-    camera = new THREE.PerspectiveCamera(48, innerWidth / innerHeight, .1, 260);
-    camera.position.set(0, 3.2, 18);
-
-    renderer = new THREE.WebGLRenderer({ antialias: innerWidth > 650, alpha: false, powerPreference: "high-performance" });
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth < 650 ? 1.35 : 1.7));
-    renderer.setSize(innerWidth, innerHeight);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
-    host.appendChild(renderer.domElement);
-
-    scene.add(new THREE.HemisphereLight(0x9ccde7, 0x05070b, 1.1));
-    const moon = new THREE.DirectionalLight(0x9bc9e6, 1.5);
-    moon.position.set(-8, 15, 8);
-    scene.add(moon);
-    const skylineGlow = new THREE.PointLight(0x1aa8d4, 45, 90);
-    skylineGlow.position.set(0, 8, -40);
-    scene.add(skylineGlow);
-
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(220, 220), mat(0x080d13, .58, .32));
-    ground.rotation.x = -Math.PI / 2;
-    ground.position.set(0, -1.25, -45);
-    scene.add(ground);
-    const road = new THREE.Mesh(new THREE.PlaneGeometry(11, 190), mat(0x111a24, .5, .34));
-    road.rotation.x = -Math.PI / 2;
-    road.position.set(0, -1.235, -45);
-    scene.add(road);
-
-    roadMarks = new THREE.Group();
-    for (let i = 0; i < 30; i++) {
-      const mark = new THREE.Mesh(new THREE.PlaneGeometry(.12, 2.8), new THREE.MeshBasicMaterial({ color: 0x8ac8dc, transparent: true, opacity: .5 }));
-      mark.rotation.x = -Math.PI / 2;
-      mark.position.set(0, -1.21, 15 - i * 6);
-      roadMarks.add(mark);
-    }
-    scene.add(roadMarks);
-
-    city = createCity();
-    scene.add(city);
-
-    const starPositions = new Float32Array(2400 * 3);
-    for (let i = 0; i < 2400; i++) {
-      starPositions[i * 3] = (Math.random() - .5) * 180;
-      starPositions[i * 3 + 1] = Math.random() * 65 + 4;
-      starPositions[i * 3 + 2] = -Math.random() * 180;
-    }
-    const starGeo = new THREE.BufferGeometry();
-    starGeo.setAttribute("position", new THREE.BufferAttribute(starPositions, 3));
-    particles = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xc4efff, size: .11, transparent: true, opacity: .75 }));
-    scene.add(particles);
-
-    car = createCar();
-    car.position.set(0, -1.15, 6);
-    car.rotation.y = Math.PI;
-    car.scale.setScalar(.82);
-    scene.add(car);
-
-    // Initial lights stay dark. The cinematic sequence brings them up dramatically.
-    car.userData.beams.forEach(light => light.intensity = 0);
-
-    addEventListener("resize", resize);
-    loading.classList.add("hidden");
-    startTime = performance.now();
-    if (reducedMotion) {
-      setIntroProgress(1);
-      introSkipped = true;
-      $("introCopy").classList.add("show");
-      $("enterWorld").classList.add("show");
-      renderer.render(scene, camera);
-    } else {
-      animate();
-    }
-  } catch (err) {
-    console.error("Unable to initialize 3D scene:", err);
-    loading.classList.add("hidden");
-    $("sceneCaption").textContent = "3D MODE UNAVAILABLE — CONTINUE TO EXPLORE";
-    $("introCopy").classList.add("show");
-    $("enterWorld").classList.add("show");
-  }
-}
-
-function resize() {
-  if (!renderer || !camera) return;
-  camera.aspect = innerWidth / innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth < 650 ? 1.35 : 1.7));
-  renderer.setSize(innerWidth, innerHeight);
-}
-
-function setIntroProgress(p) {
-  $("progressBar").style.width = `${Math.round(p * 100)}%`;
-}
-
-function animate() {
-  raf = requestAnimationFrame(animate);
-  if (!renderer) return;
-  const elapsed = (performance.now() - startTime) / 1000;
-  const t = introSkipped ? 10 : elapsed;
-  const reveal = smooth(clamp((t - 1.0) / 2.6, 0, 1));
-  const drive = smooth(clamp((t - 3.0) / 4.2, 0, 1));
-  const titleAt = t > 5.2;
-  const arrived = t > 8.8;
-
-  // Dark start, headlight reveal, then a controlled cinematic approach.
-  const lightPower = smooth(clamp((t - .8) / 1.5, 0, 1)) * 34;
-  car.userData.beams.forEach(light => light.intensity = lightPower);
-  car.position.z = 6 - drive * 8.5;
-  car.position.y = -1.15 + Math.sin(t * 2.3) * .025;
-  car.rotation.y = Math.PI + Math.sin(t * .65) * .018;
-  car.userData.wheels.forEach(w => { w.rotation.z = -drive * t * 1.5; });
-
-  camera.position.z = 18 - drive * 4.5;
-  camera.position.y = 3.2 - drive * .75 + Math.sin(t * .3) * .08;
-  camera.position.x = Math.sin(t * .23) * .24;
-  camera.lookAt(0, .15, -9 - drive * 3);
-
-  if (particles) particles.rotation.y = t * .006;
-  if (roadMarks) roadMarks.position.z = (t * (introSkipped ? 0 : drive * 3)) % 6;
-
-  if (!introSkipped) {
-    if (titleAt) $("introCopy").classList.add("show");
-    if (arrived) {
-      $("arrivalCopy").classList.add("show");
-      $("sceneCaption").textContent = "SAFI INSTITUTE OF ADVANCED STUDY · KERALA";
-    } else if (t > 3.2) {
-      $("sceneCaption").textContent = "THE FUTURE IS IN MOTION";
-    } else if (t > 1.2) {
-      $("sceneCaption").textContent = "A NEW WORLD EMERGES";
-    }
-    setIntroProgress(clamp(t / 10, 0, 1));
-    if (arrived) $("enterWorld").classList.add("show");
-  }
-  renderer.render(scene, camera);
-}
-
-function skipIntro() {
-  introSkipped = true;
-  $("introCopy").classList.add("show");
-  $("arrivalCopy").classList.add("show");
-  $("enterWorld").classList.add("show");
-  $("sceneCaption").textContent = "A NEW WORLD OF TECHNOLOGY AWAITS";
-  setIntroProgress(1);
-  if (car) {
-    car.position.z = -2.5;
-    car.userData.beams.forEach(light => light.intensity = 34);
-  }
-  if (camera) {
-    camera.position.set(0, 2.45, 13.5);
-    camera.lookAt(0, .15, -12);
-  }
-}
-
-function enterWorld() {
-  if (entered) return;
-  entered = true;
-  document.body.classList.add("world-entered");
-  document.body.classList.remove("intro-active");
-  document.querySelector(".cinematic").classList.add("entered");
-  document.querySelector("#world").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
-}
-
-function replayIntro() {
-  entered = false;
-  introSkipped = false;
-  document.body.classList.remove("world-entered");
-  document.body.classList.add("intro-active");
-  document.querySelector(".cinematic").classList.remove("entered");
-  $("introCopy").classList.remove("show");
-  $("arrivalCopy").classList.remove("show");
-  $("enterWorld").classList.remove("show");
-  $("sceneCaption").textContent = "A NEW WORLD OF TECHNOLOGY AWAITS";
-  setIntroProgress(0);
-  window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
-  startTime = performance.now();
-}
-
-async function toggleSound() {
-  soundEnabled = !soundEnabled;
-  const button = $("soundToggle");
-  const label = $("soundLabel");
-  button.setAttribute("aria-pressed", String(soundEnabled));
-  label.textContent = soundEnabled ? "SOUND ON" : "SOUND OFF";
-  document.querySelector(".sound-control").classList.toggle("active", soundEnabled);
-  if (!soundEnabled) {
-    if (masterGain) masterGain.gain.setTargetAtTime(0, audioCtx.currentTime, .15);
+  if (!cityHost || !window.THREE) {
+    console.warn("Three.js unavailable. CSS background remains active.");
     return;
   }
-  try {
-    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-    await audioCtx.resume();
-    if (!masterGain) {
-      masterGain = audioCtx.createGain();
-      masterGain.gain.value = 0;
-      masterGain.connect(audioCtx.destination);
 
-      // Soft synthesized atmospheric bed; no audio starts before user interaction.
-      const low = audioCtx.createOscillator();
-      const lowGain = audioCtx.createGain();
-      low.type = "sine";
-      low.frequency.value = 48;
-      lowGain.gain.value = .035;
-      low.connect(lowGain);
-      lowGain.connect(masterGain);
-      low.start();
+  const THREE = window.THREE;
 
-      const shimmer = audioCtx.createOscillator();
-      const shimmerGain = audioCtx.createGain();
-      shimmer.type = "triangle";
-      shimmer.frequency.value = 164;
-      shimmerGain.gain.value = .008;
-      shimmer.connect(shimmerGain);
-      shimmerGain.connect(masterGain);
-      shimmer.start();
+  const scene = new THREE.Scene();
 
-      // Gentle filtered noise layer for cinematic air/engine texture.
-      const buffer = audioCtx.createBuffer(1, audioCtx.sampleRate * 2, audioCtx.sampleRate);
-      const data = buffer.getChannelData(0);
-      for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * .18;
-      const noise = audioCtx.createBufferSource();
-      noise.buffer = buffer;
-      noise.loop = true;
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.value = 170;
-      const noiseGain = audioCtx.createGain();
-      noiseGain.gain.value = .08;
-      noise.connect(filter);
-      filter.connect(noiseGain);
-      noiseGain.connect(masterGain);
-      noise.start();
+  scene.fog = new THREE.FogExp2(0x101b29, 0.025);
+
+  const camera = new THREE.PerspectiveCamera(
+    50,
+    cityHost.clientWidth / cityHost.clientHeight,
+    0.1,
+    200
+  );
+
+  camera.position.set(0, 8, 24);
+  camera.lookAt(0, 4, 0);
+
+  const renderer = new THREE.WebGLRenderer({
+    alpha: true,
+    antialias: true
+  });
+
+  renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio, 1.5)
+  );
+
+  renderer.setSize(
+    cityHost.clientWidth,
+    cityHost.clientHeight
+  );
+
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+  renderer.domElement.style.position = "absolute";
+  renderer.domElement.style.inset = "0";
+  renderer.domElement.style.pointerEvents = "none";
+
+  cityHost.appendChild(renderer.domElement);
+
+
+  // LIGHTING
+
+  const ambientLight = new THREE.AmbientLight(
+    0x9bb4cf,
+    1.5
+  );
+
+  scene.add(ambientLight);
+
+  const moonLight = new THREE.DirectionalLight(
+    0xb4d3e8,
+    2
+  );
+
+  moonLight.position.set(-10, 20, 10);
+  scene.add(moonLight);
+
+  const neonLight = new THREE.PointLight(
+    0xa6ff4d,
+    25,
+    55
+  );
+
+  neonLight.position.set(0, 7, 8);
+  scene.add(neonLight);
+
+
+  // BUILDING MATERIALS
+
+  const buildingMaterials = [
+    new THREE.MeshStandardMaterial({
+      color: 0x17283a,
+      metalness: 0.4,
+      roughness: 0.7
+    }),
+
+    new THREE.MeshStandardMaterial({
+      color: 0x26384b,
+      metalness: 0.3,
+      roughness: 0.8
+    }),
+
+    new THREE.MeshStandardMaterial({
+      color: 0x101d2b,
+      metalness: 0.5,
+      roughness: 0.65
+    })
+  ];
+
+
+  // CITY BUILDINGS
+
+  const city = new THREE.Group();
+
+  scene.add(city);
+
+  const buildingCount = window.innerWidth < 600 ? 32 : 65;
+
+  for (let i = 0; i < buildingCount; i++) {
+
+    const width = 1.2 + Math.random() * 1.5;
+    const height = 3 + Math.random() * 10;
+    const depth = 1.2 + Math.random() * 1.5;
+
+    const geometry = new THREE.BoxGeometry(
+      width,
+      height,
+      depth
+    );
+
+    const material = buildingMaterials[
+      Math.floor(Math.random() * buildingMaterials.length)
+    ];
+
+    const building = new THREE.Mesh(
+      geometry,
+      material
+    );
+
+    const side = i % 2 === 0 ? -1 : 1;
+
+    building.position.set(
+      side * (5 + Math.random() * 9),
+      height / 2 - 1,
+      -Math.random() * 16
+    );
+
+    city.add(building);
+
+
+    // BUILDING ROOFTOP LIGHTS
+
+    const rooftop = new THREE.Mesh(
+      new THREE.BoxGeometry(width * 0.5, 0.08, depth * 0.5),
+      new THREE.MeshBasicMaterial({
+        color: 0xa6ff4d
+      })
+    );
+
+    rooftop.position.set(
+      building.position.x,
+      height - 0.9,
+      building.position.z
+    );
+
+    city.add(rooftop);
+
+
+    // RANDOM LIT WINDOWS
+
+    for (let w = 0; w < 3; w++) {
+
+      const windowLight = new THREE.Mesh(
+        new THREE.BoxGeometry(0.12, 0.18, 0.035),
+
+        new THREE.MeshBasicMaterial({
+          color: Math.random() > 0.5
+            ? 0xa6ff4d
+            : 0x8bb6e8
+        })
+      );
+
+      windowLight.position.set(
+        building.position.x,
+        Math.random() * height,
+        building.position.z + depth / 2 + 0.025
+      );
+
+      city.add(windowLight);
     }
-    masterGain.gain.setTargetAtTime(.65, audioCtx.currentTime, .4);
-  } catch (e) {
-    label.textContent = "AUDIO UNAVAILABLE";
-    soundEnabled = false;
-    button.setAttribute("aria-pressed", "false");
-    document.querySelector(".sound-control").classList.remove("active");
+
   }
+
+
+  // ROAD
+
+  const road = new THREE.Mesh(
+    new THREE.PlaneGeometry(45, 35),
+
+    new THREE.MeshStandardMaterial({
+      color: 0x080c13,
+      roughness: 0.9
+    })
+  );
+
+  road.rotation.x = -Math.PI / 2;
+  road.position.set(0, -1, 4);
+
+  scene.add(road);
+
+
+  // ROAD DIVIDERS
+
+  const roadLineMaterial = new THREE.MeshBasicMaterial({
+    color: 0xa6ff4d
+  });
+
+  for (let i = -4; i <= 4; i++) {
+
+    const line = new THREE.Mesh(
+      new THREE.BoxGeometry(0.12, 0.025, 1.3),
+      roadLineMaterial
+    );
+
+    line.position.set(
+      i * 2,
+      -0.96,
+      4
+    );
+
+    scene.add(line);
+  }
+
+
+  // 7. SIMPLE 3D SPORTS CAR
+
+  const car = new THREE.Group();
+
+  scene.add(car);
+
+
+  const bodyMaterial = new THREE.MeshStandardMaterial({
+    color: 0x283f48,
+    metalness: 0.8,
+    roughness: 0.25
+  });
+
+  const carBody = new THREE.Mesh(
+    new THREE.BoxGeometry(4, 0.65, 1.7),
+    bodyMaterial
+  );
+
+  carBody.position.y = 0.45;
+  car.add(carBody);
+
+
+  const cabin = new THREE.Mesh(
+    new THREE.BoxGeometry(2.1, 0.65, 1.35),
+
+    new THREE.MeshStandardMaterial({
+      color: 0x10232d,
+      metalness: 0.7,
+      roughness: 0.2
+    })
+  );
+
+  cabin.position.set(0.2, 1.05, 0);
+  car.add(cabin);
+
+
+  // WHEELS
+
+  const wheels = [];
+
+  for (const x of [-1.3, 1.3]) {
+    for (const z of [-0.9, 0.9]) {
+
+      const wheel = new THREE.Mesh(
+        new THREE.CylinderGeometry(
+          0.48,
+          0.48,
+          0.25,
+          20
+        ),
+
+        new THREE.MeshStandardMaterial({
+          color: 0x050609,
+          roughness: 0.9
+        })
+      );
+
+      wheel.rotation.x = Math.PI / 2;
+      wheel.position.set(x, 0.1, z);
+
+      car.add(wheel);
+      wheels.push(wheel);
+    }
+  }
+
+
+  // HEADLIGHTS
+
+  const headlightMaterial = new THREE.MeshBasicMaterial({
+    color: 0xe5ffc5
+  });
+
+  for (const z of [-0.58, 0.58]) {
+
+    const light = new THREE.Mesh(
+      new THREE.BoxGeometry(0.08, 0.2, 0.35),
+      headlightMaterial
+    );
+
+    light.position.set(2.04, 0.55, z);
+    car.add(light);
+  }
+
+  const carLight = new THREE.PointLight(
+    0xcfff9d,
+    12,
+    12
+  );
+
+  carLight.position.set(3, 0.5, 0);
+  car.add(carLight);
+
+  car.position.set(-1, -0.35, 5);
+
+
+  // CAMERA MOVEMENT
+
+  let mouseX = 0;
+  let mouseY = 0;
+
+  window.addEventListener("pointermove", event => {
+
+    mouseX = (event.clientX / window.innerWidth - 0.5) * 2;
+    mouseY = (event.clientY / window.innerHeight - 0.5) * 2;
+
+  }, { passive: true });
+
+
+  // ANIMATION
+
+  const clock = new THREE.Clock();
+
+  function animate() {
+
+    requestAnimationFrame(animate);
+
+    const elapsed = clock.getElapsedTime();
+
+    camera.position.x += (
+      mouseX * 1.5 - camera.position.x
+    ) * 0.015;
+
+    camera.position.y += (
+      8 + mouseY - camera.position.y
+    ) * 0.015;
+
+    camera.lookAt(0, 4, 0);
+
+    car.position.x = -1 + Math.sin(elapsed * 0.35) * 3;
+
+    car.position.y = -0.35 + Math.sin(elapsed * 1.5) * 0.025;
+
+    wheels.forEach(wheel => {
+      wheel.rotation.z = elapsed * 1.5;
+    });
+
+    renderer.render(scene, camera);
+
+  }
+
+  animate();
+
+
+  // RESPONSIVE RESIZE
+
+  window.addEventListener("resize", () => {
+
+    const width = cityHost.clientWidth;
+    const height = cityHost.clientHeight;
+
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+
+    renderer.setSize(width, height);
+
+  });
+
 }
 
-$("skipIntro").addEventListener("click", skipIntro);
-$("enterWorld").addEventListener("click", enterWorld);
-$("replayIntro").addEventListener("click", replayIntro);
-$("soundToggle").addEventListener("click", toggleSound);
-$("registrationLink").addEventListener("click", event => {
-  if ($("registrationLink").getAttribute("href") === "#") {
-    event.preventDefault();
-    $("registrationNote").textContent = "The official registration form link will be added here soon.";
-  }
-});
 
-initScene();
-window.addEventListener("pagehide", () => {
-  if (raf) cancelAnimationFrame(raf);
-  if (renderer) renderer.dispose();
-});
+// START THE 3D WORLD
+
+createCity();
+
+console.log("TECHNORA 4.0 — World engine initialized.");
